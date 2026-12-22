@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":11.332795836,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.332859595,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.33286789,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.332873415,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.336107517,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.336147035,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.336152512,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.336156886,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.774050848999998,"data":"adoption_summary.json            adoption_summary.json  (0 KB)\n"}
+,{"stream_name":"stdout","time":19.774099734,"data":"adoption_oof.csv.gz              adoption_oof.csv  (1703 KB)\n"}
+,{"stream_name":"stdout","time":19.774103916,"data":"adoption_spec.json               adoption_spec.json  (1 KB)\n"}
+,{"stream_name":"stdout","time":19.774106933,"data":"adoption_metrics.csv             adoption_metrics.csv  (0 KB)\n"}
+,{"stream_name":"stdout","time":19.774109771,"data":"appeal_oof.csv.gz                appeal_oof.csv  (1648 KB)\n"}
+,{"stream_name":"stdout","time":19.774112668,"data":"appeal_metrics.json              appeal_metrics.json  (3 KB)\n"}
+,{"stream_name":"stdout","time":19.774115389,"data":"donations_synthetic.csv.gz       donations_synthetic.csv  (21417 KB)\n"}
+,{"stream_name":"stdout","time":19.774118158,"data":"giving_metrics.json              giving_metrics.json  (4 KB)\n"}
+,{"stream_name":"stdout","time":19.774120819,"data":"campaigns.json                   campaigns.json  (1 KB)\n"}
+,{"stream_name":"stdout","time":19.774123651,"data":"unit_economics.csv               unit_economics.csv  (0 KB)\n"}
+,{"stream_name":"stdout","time":19.974127374,"data":"Adoption profiles: 14993 | target classes: 5\n"}
+,{"stream_name":"stdout","time":19.974177568,"data":"AdoptionSpeed shares: 0: 2.7%, 1: 20.6%, 2: 26.9%, 3: 21.7%, 4: 28.0%\n"}
+,{"stream_name":"stdout","time":19.974182797,"data":"Missing values (top, aggregate counts only): {'Name': 1265, 'sent_score': 551, 'sent_neg_frac': 551, 'sent_magnitude': 551, 'sent_n_sentences': 551}\n"}
+,{"stream_name":"stdout","time":21.447740647,"data":"Rows: 14993 | Class counts: [410, 3090, 4037, 3259, 4197]\n"}
+,{"stream_name":"stdout","time":21.447794605,"data":"\n"}
+,{"stream_name":"stdout","time":21.447800123,"data":"Rescuer-grouped 5-fold CV (QWK = quadratic weighted kappa; higher is better):\n"}
+,{"stream_name":"stdout","time":21.4511924,"data":"Saved blend thresholds: [1.4944, 2.0219, 2.4979, 2.9271]\n"}
+,{"stream_name":"stdout","time":21.801357708,"data":"Subgroup diagnostics (descriptive; single saved blend classes):\n"}
+,{"stream_name":"stdout","time":21.817357491,"data":"\n"}
+,{"stream_name":"stdout","time":21.817399615,"data":"Example errors vs. observed band: 0.622 of profiles misclassified\n"}
+,{"stream_name":"stdout","time":21.817405668,"data":"Most common observed→predicted errors:\n"}
+,{"stream_name":"stdout","time":22.824017899,"data":"Recomputed live upload blend — RMSE 18.504 | MAE 13.643 | R² 0.192\n"}
+,{"stream_name":"stdout","time":22.824061998,"data":"Dummy mean RMSE: 20.591\n"}
+,{"stream_name":"stdout","time":22.824090262,"data":"\n"}
+,{"stream_name":"stdout","time":22.824095902,"data":"RMSE by predicted-appeal quintile:\n"}
+,{"stream_name":"stdout","time":24.737699333,"data":"Synthetic sessions: 200000 | train/val: 160000 40000 | observed conversion: 0.062\n"}
+,{"stream_name":"stdout","time":32.350514516,"data":"Calibration: Brier 0.05605 | log-loss 0.21826 | predicted 0.0619 vs observed 0.0614\n"}
+,{"stream_name":"stdout","time":32.350578475,"data":"Conditional gift mean (converted holdout only): predicted RM23.65 vs actual RM23.79\n"}
+,{"stream_name":"stdout","time":32.350585497,"data":"\n"}
+,{"stream_name":"stdout","time":32.350589656,"data":"Chosen asks: {10: 0.0, 20: 0.02, 30: 0.465, 50: 0.515}\n"}
+,{"stream_name":"stdout","time":32.419499046,"data":"Best fixed by DR: RM50 | GiveWise DR lift: +3.6% | DR per 1,000: RM1782.06\n"}
+,{"stream_name":"stdout","time":32.78547487,"data":"Bootstrap 95% CI of lift vs fixed RM30: [-1.6%, +25.3%]\n"}
+,{"stream_name":"stdout","time":32.78551583,"data":"NOTE: synthetic logs only. Saved oracle diagnostic: policy RM1.8697 vs oracle RM1.8715 per session.\n"}
+,{"stream_name":"stdout","time":33.144301905,"data":"Smart Pool utility 5.625 vs equal split 5.604 | edge +0.4% | budget used RM800\n"}
+,{"stream_name":"stdout","time":33.421061135,"data":"At 10k active users, base sensitivity:\n"}
+,{"stream_name":"stdout","time":33.421098975,"data":"See reports/unit_economics_sensitivity.csv in the repo — small instance RM60.90 vs RM14,280 modelled funds (0.43%).\n"}
+,{"stream_name":"stdout","time":33.466726934,"data":"{\n"}
+,{"stream_name":"stdout","time":33.466780942,"data":"  \"adoption_best_model\": \"blend_crossfit\",\n"}
+,{"stream_name":"stdout","time":33.466787234,"data":"  \"adoption_nested_qwk\": 0.415,\n"}
+,{"stream_name":"stdout","time":33.466793645,"data":"  \"appeal_upload_rmse\": 18.5043,\n"}
+,{"stream_name":"stdout","time":33.46679797,"data":"  \"givewise_dr_per_session\": 1.7821,\n"}
+,{"stream_name":"stdout","time":33.466801985,"data":"  \"givewise_lift_vs_fixed_rm30_pct\": 11.24,\n"}
+,{"stream_name":"stdout","time":33.466806168,"data":"  \"notebook_status\": \"PASS\",\n"}
+,{"stream_name":"stdout","time":33.466820797,"data":"  \"note\": \"Synthetic GiveWise benchmark; adoption/appeal metrics are saved out-of-fold results from repo training scripts.\"\n"}
+,{"stream_name":"stdout","time":33.466826152,"data":"}\n"}
+,{"stream_name":"stdout","time":33.466830642,"data":"\n"}
+,{"stream_name":"stdout","time":33.466834595,"data":"Notebook check passed. Full code and reports: [GITHUB_URL]\n"}
+,{"stream_name":"stderr","time":38.03819732,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":38.038262439,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":38.35592447,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":38.355956255,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":39.416056391,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":39.541261784,"data":"[NbConvertApp] Writing 314661 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":43.459666033,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":44.307644993,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":44.30767478,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":44.307985429,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":44.308195845,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":44.308400513,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":44.308670177,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":44.308979278,"data":"[NbConvertApp] Writing 407741 bytes to __results__.html\n"}
+]

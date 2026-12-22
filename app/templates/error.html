@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · PawFund{% endblock %}
+{% block content %}
+<section class="error-page">
+  <div class="container error-inner">
+    <div class="error-digit">{{ code }}</div>
+    <div class="error-paw" aria-hidden="true">🐾</div>
+    <div class="eyebrow"><span class="eyebrow-star">✦</span> A small detour</div>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <div class="hero-ctas center-ctas">
+      <a class="btn btn-coral btn-lg" href="{{ url_for('index') }}">Back to PawFund <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="{{ url_for('radar') }}">Meet the rescue pets</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

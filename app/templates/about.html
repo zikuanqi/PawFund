@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block title %}How PawFund works · models, costs &amp; trust{% endblock %}
+{% block content %}
+<section class="subpage-hero about-hero">
+  <div class="container about-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> The receipts · method, money &amp; guardrails</div>
+      <h1>What’s real.<br><em>What’s simulated.</em></h1>
+      <p class="subpage-lede">PawFund is a working hackathon prototype with real models, a real ledger and real guardrails. The payments and sponsor pool are deliberately simulated. Here is exactly where each line is drawn.</p>
+      <div class="about-jumps">
+        <a href="#problem">Why</a><a href="#flow">The loop</a><a href="#models">Models</a><a href="#costs">Costs</a><a href="#payments">Payments</a><a href="#safety">Safety</a><a href="#data">Data</a>
+      </div>
+    </div>
+    <div class="about-stamp-card">
+      <span class="about-stamp">HONEST BY DESIGN</span>
+      <div class="stamp-rows">
+        <div><span>Real</span><strong>Models · validation · ledger logic · card engine</strong></div>
+        <div><span>Simulated</span><strong>Checkout · sponsor pools · campaign routing</strong></div>
+        <div><span>Never</span><strong>Live PetFinder.my scraping · real card details</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="problem">
+  <div class="container about-two-col">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> The problem</div>
+      <h2>A lonely “Donate” button<br><em>rarely sparks a gift.</em></h2>
+    </div>
+    <div class="about-prose">
+      <p>PetFinder.my has helped list more than <strong>230,000 animals</strong> and celebrate around <strong>89,000 adoptions</strong>, with 28,000 rescuers and shelters using the platform. But finding a home is only half of rescue. Food, vaccinations, sterilisation and vet bills land on people who are already stretched thin.</p>
+      <p>Most individual rescuers pay out of their own pockets. Shelters juggle donations, events and small adoption fees. Another generic appeal adds noise. Meanwhile, the moments people actually enjoy — a cute pet photo, a tiny daily distraction, a bit of friendly competition — are left out of fundraising.</p>
+      <p><strong>PawFund’s bet:</strong> turn those moments into a habit. Start with a personalised, shareable Pawtrait. Let a small, honest ML system decide who needs a boost and what ask feels fair. Keep every ringgit traceable and every cost tiny.</p>
+    </div>
+  </div>
+  <div class="container about-stat-strip">
+    <div><strong>230,000+</strong><span>animals listed on PetFinder.my</span></div>
+    <div><strong>89,000</strong><span>happy adoptions so far</span></div>
+    <div><strong>28,000</strong><span>rescuers &amp; shelters in the community</span></div>
+    <div><strong>RM0</strong><span>paid AI API cost in PawFund</span></div>
+  </div>
+</section>
+
+<section class="about-section about-flow" id="flow">
+  <div class="container">
+    <div class="section-head centered-head">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> The loop</div>
+      <h2>From a cute photo to a meal —<br><em>with the maths shown.</em></h2>
+    </div>
+    <div class="about-flow-grid">
+      <div class="flow-step"><span class="flow-no">01</span><div class="flow-emoji">📸</div><h3>Pawtrait Studio</h3><p>A rescue pet or a fresh upload becomes a collectible card. PawAppeal predicts photo appeal from a frozen MobileNetV3 embedding + image statistics; Pawsonality is transparent, template-based copy — no LLM.</p></div>
+      <div class="flow-step"><span class="flow-no">02</span><div class="flow-emoji">📣</div><h3>Packs &amp; Paws</h3><p>Sharing, daily creation and gifting earn Paws. Packs make return visits social; a sponsor match pool gives the week’s activity a funding edge. Points have no cash value and are rate-limited.</p></div>
+      <div class="flow-step"><span class="flow-no">03</span><div class="flow-emoji">🎯</div><h3>Rescue Radar</h3><p>RescueTriage estimates how long a profile might wait, which sorts the Radar and feeds campaign priorities. It is used for support — better photos, more shares, funding — never to reject an animal.</p></div>
+      <div class="flow-step"><span class="flow-no">04</span><div class="flow-emoji">🍲</div><h3>GiveWise &amp; ledger</h3><p>GiveWise chooses among four pre-approved asks from visit context. Checkout is simulated; every gift, match, Paws event and premium upgrade is recorded in the local ledger with an idempotency token.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-models" id="models">
+  <div class="container">
+    <div class="section-head split-head">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-star">✦</span> Data science &amp; modelling</div>
+        <h2>Three small models.<br><em>Each doing a real job.</em></h2>
+      </div>
+      <p class="section-lede">Every number below comes from the reproducible notebook / training scripts in the project. Validation is out-of-fold for model selection, with thresholds and blend weights reported cross-fitted where relevant.</p>
+    </div>
+
+    {% set ab = a_best or {} %}
+    <article class="model-detail-card">
+      <div class="model-detail-head">
+        <div class="model-letter coral-bg">01</div>
+        <div><span class="soft-label">RescueTriage · ordinal adoption-wait model</span><h3>Which pets may need a louder cheer?</h3></div>
+        <div class="model-hero-metric"><strong>{{ '%.3f'|format(ab.qwk_nested_threshold) if ab.qwk_nested_threshold is defined and ab.qwk_nested_threshold else '0.4xx' }}</strong><span>nested-threshold QWK</span></div>
+      </div>
+      <div class="model-detail-body">
+        <div class="model-copy">
+          <p><strong>Data:</strong> 14,993 historical PetFinder.my adoption profiles with AdoptionSpeed 0–4, tabular attributes (species, age, breed, health, fee, state, photo count…), description text, sentiment summaries, frozen image embedding and low-level photo statistics.</p>
+          <p><strong>Model:</strong> blend of a tuned LightGBM on tabular + TF-IDF/SVD text + image-PCA features, a TF-IDF Ridge text model and a multimodal regressor. A separate 5-class LightGBM supplies probability-like signals. The app derives a <em>wait-risk</em> signal from the estimated wait, not a hard verdict.</p>
+          <p><strong>Validation:</strong> rescuer-grouped, target-stratified 5-fold CV (no rescuer appears in both train and validation). Preprocessing is fitted on training folds; image encoder is frozen and unsupervised PCA/SVD never see the label. Blend weights and four ordinal cut-offs are evaluated cross-fitted. Baselines, ablations and subgroup errors are in the report.</p>
+          <p><strong>Error analysis:</strong> the model confuses adjacent wait bands most often (2↔3, 3↔4) and is weakest on rare same-week adoptions. Subgroup QWK is shown in the notebook; small groups get wide uncertainty. Photo/text signals are associational — a better photo may not cause a faster adoption.</p>
+        </div>
+        <div class="model-table-wrap">
+          <table class="metric-table">
+            <thead><tr><th>Model</th><th>QWK (nested)</th><th>Accuracy</th><th>Macro F1</th></tr></thead>
+            <tbody>
+            {% for m in adoption_m.metrics or [] %}
+              <tr class="{{ 'best-row' if m.model == ab.model else '' }}"><td>{{ m.model }}</td><td>{{ '%.3f'|format(m.qwk_nested_threshold) }}</td><td>{{ '%.3f'|format(m.accuracy) }}</td><td>{{ '%.3f'|format(m.macro_f1) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          <div class="table-caption">QWK = quadratic weighted kappa (higher is better; 0 is chance). Blend row uses cross-fitted weights &amp; thresholds. Full confusion matrix, per-species/age diagnostics, ablations and figures are in <code>reports/</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    {% set pb = p_best or {} %}
+    <article class="model-detail-card">
+      <div class="model-detail-head">
+        <div class="model-letter yellow-bg">02</div>
+        <div><span class="soft-label">PawAppeal · photo-appeal model</span><h3>A gentle nudge for a better rescue photo.</h3></div>
+        <div class="model-hero-metric"><strong>{{ '%.2f'|format(pb.rmse) if pb.rmse is defined and pb.rmse else '19.x' }}</strong><span>5-fold RMSE (1–100)</span></div>
+      </div>
+      <div class="model-detail-body">
+        <div class="model-copy">
+          <p><strong>Data:</strong> 9,912 Pawpularity photos with a 1–100 photo-appeal score and 12 composition flags. For the live product we use only inputs available on a brand-new upload: frozen MobileNetV3-Large embedding (PCA 128) + 11 low-level image statistics.</p>
+          <p><strong>Model:</strong> LightGBM blend with a standardised Ridge model on raw embeddings. It runs on CPU in our app; no image-generation API and no generative model. The 12 flags are used only in a supplementary “full” model to understand what drives the score.</p>
+          <p><strong>Validation:</strong> shuffled 5-fold CV; identical folds for baselines and ablations. Dummy mean, flags-only LightGBM, flags+stats, upload-only and flag-aware models are compared. The output is deliberately labelled an <em>estimate</em> and paired with one practical tip, not a judgment.</p>
+          <p><strong>Error analysis:</strong> RMSE is largest at the high-appeal tail; photo appeal is a noisy proxy for actual adoptions and was collected from page-view statistics. Composition shortcuts (e.g. face visibility) can reflect dataset bias. The card shows the score as a playful signal, never a guarantee.</p>
+        </div>
+        <div class="model-table-wrap">
+          <table class="metric-table">
+            <thead><tr><th>Photo model</th><th>RMSE</th><th>MAE</th><th>R²</th></tr></thead>
+            <tbody>
+            {% for m in p_rows or [] %}
+              <tr class="{{ 'best-row' if m.model == 'upload_blend' else '' }}"><td>{{ m.model }}</td><td>{{ '%.3f'|format(m.rmse) }}</td><td>{{ '%.3f'|format(m.mae) }}</td><td>{{ '%.3f'|format(m.r2) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          <div class="table-caption">“upload_blend” is the live model (no flags required). Dummy mean is the reference; lower RMSE/MAE is better. Full model-vs-score-band error table and flag associations are in the report.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="model-detail-card">
+      <div class="model-detail-head">
+        <div class="model-letter mint-bg">03</div>
+        <div><span class="soft-label">GiveWise · contextual ask policy</span><h3>A fair ask for this visit — not a dark pattern.</h3></div>
+        <div class="model-hero-metric"><strong>{{ '%.2f'|format(g_pol.givewise_dr_revenue_per_session) if g_pol.givewise_dr_revenue_per_session is defined else '1.xx' }}</strong><span>simulated DR RM / session</span></div>
+      </div>
+      <div class="model-detail-body">
+        <div class="model-copy">
+          <p><strong>Why synthetic?</strong> The starter datasets contain no donor logs. We generated <strong>200,000 documented synthetic sessions</strong> with explicit, editable assumptions: segment, referral channel, photo appeal, wait-risk, affinity, streak, sponsor match, device, weekend and a randomised ask in {RM10, RM20, RM30, RM50}. This is a decision benchmark, not evidence about real donors.</p>
+          <p><strong>Model:</strong> an interpretable logistic conversion model with explicit ask × context interactions, paired with a Ridge log-gift model. Expected revenue per ask = predicted conversion × expected gift; the best pre-approved ask is recommended. A LightGBM baseline is reported for comparison. Recommendations are shown transparently and any amount remains selectable.</p>
+          <p><strong>Validation:</strong> 80/20 session holdout, randomised logging (uniform propensity). We report Brier score / log-loss before and after calibration, conditional gift MAE, and off-policy estimates (doubly robust, bootstrap CI). We also compare the policy with fixed asks and with the simulator’s known expected revenue. Synthetic-log lift is not a field lift.</p>
+          <p><strong>Honest caveat:</strong> the offline DR confidence interval is wide; a live randomised A/B test is required before optimising real asks. For that reason the product always offers RM10/20/30/50, never a countdown, anchoring teaser or personalised “minimum”.</p>
+        </div>
+        <div class="model-table-wrap">
+          <table class="metric-table">
+            <thead><tr><th>Policy</th><th>DR RM / session</th><th>Simulated expected RM</th><th>Model-predicted RM</th></tr></thead>
+            <tbody>
+            {% for r in g_pol.policies or [] %}
+              <tr class="{{ 'best-row' if r.type == 'contextual' else '' }}"><td>{{ r.policy }}</td><td>{{ '%.3f'|format(r.dr_revenue) }}</td><td>{{ '%.3f'|format(r.true_sim_revenue) if r.true_sim_revenue is defined else '—' }}</td><td>{{ '%.3f'|format(r.mean_predicted_q) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          <div class="table-caption">DR = doubly robust off-policy estimate on held-out randomised sessions. “Simulated expected RM” comes from the known synthetic data-generating process and is an oracle diagnostic, not a real-world estimate. Calibration Brier: {{ '%.4f'|format(giving.calibration_metrics.brier) if giving.calibration_metrics is defined and giving.calibration_metrics.brier is defined else '—' }}; gift MAE: RM{{ '%.2f'|format(giving.gift_metrics.mae) if giving.gift_metrics is defined else '—' }}.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="about-links-row">
+      <div><span class="soft-label">Full evidence pack</span><p>Notebook, validation report, OOF predictions, confusion matrix, figures, model cards and unit-economics sheet are in the GitHub submission folder.</p></div>
+      <a class="btn btn-ink" href="{{ url_for('index') }}#studio">Try the models yourself <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-costs" id="costs">
+  <div class="container">
+    <div class="section-head split-head">
+      <div><div class="eyebrow"><span class="eyebrow-star">✦</span> Operating cost &amp; margin</div><h2>Small bill. <em>Bigger share for meals.</em></h2></div>
+      <p class="section-lede">The app uses one small CPU instance, SQLite, pre-trained classical ML and browser-drawn cards. No per-request LLM, image-generation or paid API. Figures are modelled planning assumptions, not audited costs.</p>
+    </div>
+    <div class="cost-table-grid">
+      <div class="cost-breakdown">
+        <h3>Monthly infrastructure (1,000 active users)</h3>
+        <table class="metric-table cost-table">
+          <tbody>
+            <tr><td>Small always-on CPU instance (1 shared vCPU, 512 MB–1 GB)</td><td>RM22–32</td></tr>
+            <tr><td>CPU inference: ~0.2 s per new photo, cached demo scores</td><td>≈ RM0.02–0.10</td></tr>
+            <tr><td>SQLite / disk, backups, TLS via host</td><td>RM0–1</td></tr>
+            <tr><td>Paid LLM / image generation / external APIs</td><td class="zero-cell">RM0</td></tr>
+            <tr class="total-row"><td><strong>Total hosting + inference</strong></td><td><strong>≈ RM25–33 / month</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="table-caption">Would-be production payment processing is separate and designed to be donor-covered; the prototype never touches real payment data.</p>
+      </div>
+      <div class="unit-scenarios">
+        <h3>Cost per 1,000 active users vs modelled funds</h3>
+        <div class="scenario-grid">
+          <div class="scenario low"><span class="soft-label">Low</span><strong>RM248</strong><span>raised · RM32.60 cost</span><b>13.2%</b><small>a tiny pilot still works</small></div>
+          <div class="scenario base"><span class="soft-label">Base</span><strong>RM1,428</strong><span>raised · RM25.36 cost</span><b>1.8%</b><small>the planning case</small></div>
+          <div class="scenario high"><span class="soft-label">High</span><strong>RM2,640</strong><span>raised · RM28.48 cost</span><b>1.1%</b><small>a generous week</small></div>
+        </div>
+        <p class="table-caption">Low: 1.0% gift conversion × RM20 avg gift + 0.4% Plus attach (RM12). Base: 4.0% × RM31.2 + 1.5% attach. High: 6.0% × RM38 + 3.0% attach. Costs assume the small host above. Full formulas in <code>reports/unit_economics.csv</code> and the notebook. Not a revenue forecast.</p>
+        <div class="zero-callout"><span>0</span><div><strong>LLM calls per Pawtrait, per ask and per share.</strong><p>All three models are trained offline, cached where sensible and run on CPU. Pawtrait rendering happens in the visitor’s browser, so 4K exports cost us nothing.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-payments" id="payments">
+  <div class="container">
+    <div class="section-head split-head">
+      <div><div class="eyebrow"><span class="eyebrow-star">✦</span> Who pays &amp; how it moves</div><h2>Follow the ringgit.</h2></div>
+      <p class="section-lede">A fundraising system is only useful if the money is easy to follow. Here is the designed route from a click to a verified rescue cause.</p>
+    </div>
+    <div class="money-grid">
+      <div class="money-card"><span class="money-step">01</span><h3>Donor sends a gift</h3><p><strong>Demo:</strong> the amount chip writes a simulated gift to SQLite and returns a receipt. No card fields, no real charge.<br><strong>Production:</strong> PetFinder.my’s licensed gateway (Stripe/FPX etc.), with 3-D Secure where offered.</p></div>
+      <div class="money-card"><span class="money-step">02</span><h3>Where it is designated</h3><p>Donor chooses a rescue cause on the profile. Gifts are tagged for that campaign, or “where most needed” via the Smart Pool. Sponsor match ringgit is recorded separately against the sponsor’s pool cap.</p></div>
+      <div class="money-card"><span class="money-step">03</span><h3>How it reaches the rescue</h3><p>PetFinder.my verifies shelters/rescuers and disburses according to its existing process (often directly to vet clinics or against receipts). In the demo, the ledger shows the intended designation only — no real payout.</p></div>
+      <div class="money-card"><span class="money-step">04</span><h3>Premium keepsake</h3><p>Pawtrait Plus is RM12 for a digital 4K export. No shipping, warehousing or stock; the marginal cost is bytes. In this build it is also simulated, and 100% is mapped to the cause.</p></div>
+    </div>
+    <div class="payment-rules">
+      <div><span class="rule-icon">✓</span><p><strong>Who pays:</strong> animal lovers who want a keepsake or a feel-good micro-gift; local sponsors who pledge match pools for visibility and community goodwill; no charge for rescuers to upload.</p></div>
+      <div><span class="rule-icon">✓</span><p><strong>Fees:</strong> production should show gateway fees plainly and offer a donor top-up to cover them. Sponsors and PetFinder.my agree match rules in writing. Nothing here is legal or tax advice.</p></div>
+      <div><span class="rule-icon">✓</span><p><strong>No dark patterns:</strong> all four asks are always selectable, no countdowns or fake scarcity, no “round up” defaults, and donation is never framed as an entry fee to win.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-safety" id="safety">
+  <div class="container">
+    <div class="section-head split-head">
+      <div><div class="eyebrow"><span class="eyebrow-star">✦</span> Practical safeguards</div><h2>Built for the messy bits.</h2></div>
+      <p class="section-lede">Every request passes through small, testable checks. None require a large fraud team or an expensive third-party service to get started.</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-card"><span class="safety-icon">🛡</span><h3>Payment &amp; ledger</h3><ul><li>Server-side allowlist of gift amounts; never trusts client totals.</li><li>Idempotency token per form to stop double submits; per-session demo cap of RM500.</li><li>Sponsor match capped per gift and by the remaining pool; premium purchases deduplicated.</li><li>Strict CSP, CSRF tokens, secure-ish headers; test-mode secrets via environment.</li></ul></div>
+      <div class="safety-card"><span class="safety-icon">🤖</span><h3>Bot &amp; abuse resistance</h3><ul><li>Per-session and per-IP rate limits on payments, uploads, events and allocations.</li><li>Honeypot field + a minimum dwell time before forms accept a submit.</li><li>Paws awarded server-side; daily caps on cards and shares; joins limited once a day.</li><li>Uploads checked by magic bytes, decoded by Pillow, size-capped (8 MB), deduped by SHA-256.</li></ul></div>
+      <div class="safety-card"><span class="safety-icon">🔒</span><h3>Privacy by default</h3><ul><li>No login, no email, no ad pixels, no third-party JavaScript; fonts are self-hosted.</li><li>EXIF location is stripped; uploads are resized, renamed and never publicly listed.</li><li>No face recognition; no scraped live PetFinder.my data; default <code>noindex</code> on demo.</li><li>Session cookie holds only an opaque ID and CSRF nonce. Upload records are per-user in SQLite.</li></ul></div>
+      <div class="safety-card"><span class="safety-icon">🧭</span><h3>Model &amp; UX safety</h3><ul><li>Wait-risk sorts a rescuers’ radar for support; it is never shown to adopters as a verdict.</li><li>Pawpularity is labelled an estimate and paired with an actionable tip, never a promise.</li><li>GiveWise has no dark patterns; synthetic-log lift is reported with confidence intervals and limitations.</li><li>Paid APIs are absent, so a traffic spike cannot create a surprise invoice.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-data" id="data">
+  <div class="container data-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Credits &amp; licences</div>
+      <h2>Standing on<br><em>kind shoulders.</em></h2>
+      <p class="section-lede left">Starter data, pretrained vision, webfonts and the PetFinder.my community made this build possible. Dataset ownership stays with its original owners.</p>
+    </div>
+    <div class="data-list">
+      <div class="data-item"><h4>PetFinder.my Adoption Prediction</h4><p>14,993 labelled historical pet profiles with images, text and metadata. Used for RescueTriage. Competition dataset, used for hackathon demonstration; no live scraping. <a href="https://www.kaggle.com/competitions/petfinder-adoption-prediction" rel="noopener">Original Kaggle competition ↗</a></p></div>
+      <div class="data-item"><h4>PetFinder.my Pawpularity Contest</h4><p>9,912 photo records, 12 composition flags and 1–100 Pawpularity scores. Used for PawAppeal. <a href="https://www.kaggle.com/competitions/petfinder-pawpularity-score" rel="noopener">Original Kaggle competition ↗</a></p></div>
+      <div class="data-item"><h4>Synthetic donor sessions</h4><p><code>src/pawfund/synthetic.py</code> documents every parameter. No real donor records were used. GiveWise needs a live randomised pilot before real traffic.</p></div>
+      <div class="data-item"><h4>Models, fonts &amp; code</h4><p>MobileNetV3-Large ImageNet weights via torchvision (BSD); Fraunces &amp; DM Sans via Google Fonts (SIL OFL); PawFund code MIT; documentation CC BY 4.0. Model weights learned from starter data are shared under the same open terms as the project, without redistributing raw rows.</p></div>
+      <div class="data-item small-item"><h4>AI assistance &amp; data-use statement</h4><p>PawFund was built for the AI Fur Good hackathon with AI coding assistance. All code, numbers and claims were reviewed and reproduced locally. No live PetFinder.my website or production endpoint was queried. Demo pet photos are a limited subset of the starter data, shown only to demonstrate the system with attribution. Built with care — and a little bit of stubbornness.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta final-cta-small">
+  <div class="container final-inner">
+    <div class="final-paw" aria-hidden="true">🐾</div>
+    <div><h2>Ready to make a Pawtrait?</h2></div>
+    <div class="final-actions"><a class="btn btn-cream btn-lg" href="{{ url_for('index') }}#studio">Start free <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+{% endblock %}

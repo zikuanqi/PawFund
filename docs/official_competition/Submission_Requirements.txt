@@ -1,0 +1,16 @@
+Your submission must be a [Kaggle Writeup](https://www.kaggle.com/competitions/petfinder-ai-fur-good/projects) submitted before the Final Submission Deadline. Each team may submit one Writeup (up to 1,500 words), which can be unsubmitted, edited, and resubmitted until the deadline. Unsubmitted drafts are not judged.
+
+Note: Any private Kaggle Notebook or dataset attached to your Writeup becomes public automatically after the deadline.
+
+### Required Attachments
+
+1. Media Gallery - Include a cover image, product screenshots, and a YouTube walkthrough video of 3 minutes or less.
+2. Public Kaggle Notebook - Attach your reproducible data analysis or ML notebook under `Project Files`.
+3. Public Project Link - Link to your live working digital fundraising system (website, mobile app, or integratable component, plugin, or service kept online through judging; gated or judge-only access is allowed if needed to protect paid API usage), plus your public GitHub repository if system code lives outside the Kaggle Notebook.
+4. Project Writeup - Explain who pays and how money reaches PetFinder.my, shelters, or individual rescuers, which payment or sponsor hooks are simulated, how you validated the model in your Notebook, and your estimated monthly hosting plus inference cost per 1,000 active users relative to expected funds raised.
+
+### Demo Access & Credentials 
+Your Writeup and any attached Notebooks become public after the competition deadline. Do not include API keys, passwords, or private credentials in your Writeup or attached Notebook.
+
+- **Recommended**: Keep your live demo publicly accessible and protect yourself from runaway costs using rate limits, hard API spending caps, or a capped demo quota. You are responsible for securing your own demo and managing your hosting/API costs.
+- **If your demo requires judge-only credentials**: Put the login details in a separate private Kaggle Notebook and share it with [Mongrel Jedi](https://www.kaggle.com/andykoh) and [Martyna Plomecka](https://www.kaggle.com/martynaplomecka) as a collaborator. Do not attach this private notebook to your Writeup (attached notebooks are made public at close). Instead, include a link to the private notebook in your Writeup so judges can find it.

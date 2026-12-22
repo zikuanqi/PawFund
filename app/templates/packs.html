@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Packs &amp; weekly Paws · PawFund{% endblock %}
+{% block content %}
+<section class="subpage-hero packs-hero">
+  <div class="container packs-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Community engagement · weekly Packs</div>
+      <h1>Small acts.<br><em>Loud packs.</em></h1>
+      <p class="subpage-lede">Doing good is stickier with your people. Join a Pack, collect Paws from tiny daily acts, and turn your crew’s cheer into matched ringgit for animals who need it.</p>
+      <a class="btn btn-coral" href="#packs-board">See this week’s board <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="streak-card">
+      <div class="streak-top"><span class="soft-label">Your tiny streak</span><span class="streak-fire" aria-hidden="true">🔥</span></div>
+      <strong>{{ me.streak if me.streak else 0 }}<small> day{{ 's' if me.streak != 1 else '' }}</small></strong>
+      <p>{% if me.streak %}You’re on a roll. One small act today keeps it glowing.{% else %}Make a Pawtrait to start your streak today.{% endif %}</p>
+      <div class="streak-dots" aria-hidden="true">
+        {% for i in range(7) %}<span class="{{ 'is-on' if i < (me.streak if me.streak < 7 else 7) else '' }}"></span>{% endfor %}
+      </div>
+      <span class="tiny-print">Visits count once a day. No push notifications, no guilt.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-packs" id="packs-board">
+  <div class="container packs-layout">
+    <div class="packs-main">
+      <div class="packs-board-card">
+        <div class="board-title-row">
+          <div><span class="soft-label">This week’s challenge</span><h2>Climb the Paws board.</h2></div>
+          <span class="live-pill"><span class="pulse-dot"></span> resets Monday</span>
+        </div>
+        <div class="packs-board-list">
+          {% for row in board %}
+          <div class="pack-row {{ 'is-yours' if my_pack and my_pack.id == row.id else '' }} {{ 'top-three' if loop.index <= 3 else '' }}">
+            <span class="pack-rank">{{ '%02d'|format(loop.index) }}</span>
+            <span class="pack-emblem">{{ row.emblem }}</span>
+            <div class="pack-identity">
+              <strong>{{ row.name }}{% if my_pack and my_pack.id == row.id %} <span class="you-tag">your pack</span>{% endif %}</strong>
+              <span>{{ row.member_count }} member{{ '' if row.member_count == 1 else 's' }} · code {{ row.code }}</span>
+            </div>
+            <div class="pack-progress"><span style="width: {{ [100, (row.points / (board[0].points if board[0].points else 1) * 100)]|min }}%"></span></div>
+            <div class="pack-points"><strong>{{ row.points }}</strong><small>Paws</small></div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="board-footnote">Paws are points for fun and sponsor matching — not money, not redeemable for cash, and not a tax receipt. Pack totals include demo seed Paws.</div>
+      </div>
+
+      <div class="packs-action-grid">
+        {% if my_pack %}
+        <div class="your-pack-card">
+          <span class="soft-label">You’re in</span>
+          <h3>{{ my_pack.emblem }} {{ my_pack.name }}</h3>
+          <p>Your {{ my_points }} Paws count toward this pack. Invite a friend or switch below.</p>
+          <div class="pack-code-box"><span>Share code</span><strong>{{ my_pack.code }}</strong><button type="button" class="copy-mini" data-copy-text="{{ my_pack.code }}">Copy</button></div>
+        </div>
+        {% endif %}
+        <div class="join-pack-card">
+          <span class="soft-label">Got a code?</span>
+          <h3>Join your people.</h3>
+          <form method="post" action="{{ url_for('join_pack') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label class="field"><span>Pack code</span><input type="text" name="code" maxlength="16" placeholder="CAMPUS" autocomplete="off" required></label>
+            <button class="btn btn-coral" type="submit">Join pack <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-note">You can switch packs at any time. Your Paws earned today travel with you (once).</p>
+        </div>
+        <div class="join-pack-card">
+          <span class="soft-label">Start fresh</span>
+          <h3>Make your own pack.</h3>
+          <form method="post" action="{{ url_for('create_pack') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label class="field"><span>Pack name</span><input type="text" name="name" maxlength="26" placeholder="Tuesday Tails" autocomplete="off" required></label>
+            <button class="btn btn-ink" type="submit">Create pack <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-note">3–26 characters. A fresh code is created for you.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="packs-side">
+      <div class="side-card how-paws-card">
+        <span class="soft-label">How Paws add up</span>
+        <h3>Tiny acts, real momentum.</h3>
+        <ul class="paws-list">
+          <li><span>📸</span><div><strong>Make a Pawtrait</strong><small>+10 Paws · once per pet per day</small></div><b>+10</b></li>
+          <li><span>💌</span><div><strong>Share a card</strong><small>+5 Paws · up to 3 a day</small></div><b>+5</b></li>
+          <li><span>🤝</span><div><strong>Join a Pack</strong><small>+5 Paws · once a day</small></div><b>+5</b></li>
+          <li><span>🍲</span><div><strong>Send a meal</strong><small>+2 Paws for every RM1 simulated</small></div><b>+2/RM</b></li>
+        </ul>
+      </div>
+      <div class="side-card today-card">
+        <span class="soft-label">Today’s tiny act</span>
+        {% if featured %}
+        <img src="{{ photo_url(featured) }}" alt="{{ featured.name }} (demo rescue profile)" loading="lazy">
+        <h3>{{ featured.name }} could use a cheer.</h3>
+        <p>One photo, one card, one share — that’s the whole ask.</p>
+        <a class="btn btn-coral btn-wide" href="{{ url_for('studio', pet_id=featured.id) }}">Make a Pawtrait <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+      {% if events %}
+      <div class="side-card recent-card">
+        <span class="soft-label">Your recent Paws</span>
+        <ul class="recent-list">
+          {% for ev in events[:6] %}<li><span>{{ ev.kind|replace('_',' ')|capitalize }}</span><strong>+{{ ev.points }}</strong></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

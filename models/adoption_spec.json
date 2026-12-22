@@ -1,0 +1,73 @@
+{
+  "feature_columns": [],
+  "categorical_columns": [],
+  "raw_categories": {},
+  "blend_oof_models": [
+    "lgb_tabular",
+    "lgb_tab_text",
+    "lgb_full",
+    "ridge_text",
+    "multiclass_expected"
+  ],
+  "blend_weights_full": [
+    0.05163647842562038,
+    0.107849275967134,
+    0.40033621921353746,
+    -0.0011142477906526949,
+    0.44124827287243595
+  ],
+  "thresholds": [
+    1.4944,
+    2.0219,
+    2.4979,
+    2.9271
+  ],
+  "qwk_nested_threshold": 0.4149509984293839,
+  "qwk_round": 0.3189763542594276,
+  "target_distribution": {
+    "0": 0.027346094844260656,
+    "1": 0.20609617821650103,
+    "2": 0.2692589875275128,
+    "3": 0.21736810511572066,
+    "4": 0.2799306342960048
+  },
+  "diag": {
+    "dog": {
+      "n": 8132,
+      "qwk": 0.42631872624641265,
+      "mean_y": 2.615100836202656,
+      "mean_pred": 2.6870388588293164
+    },
+    "cat": {
+      "n": 6861,
+      "qwk": 0.39421477384492254,
+      "mean_y": 2.3995044454161203,
+      "mean_pred": 2.365981635330127
+    },
+    "baby": {
+      "n": 5986,
+      "qwk": 0.3257898105132305,
+      "mean_y": 2.2360507851653857,
+      "mean_pred": 2.023220848646843
+    },
+    "young": {
+      "n": 5258,
+      "qwk": 0.36167975874706115,
+      "mean_y": 2.6350323316850512,
+      "mean_pred": 2.785659946747813
+    },
+    "adult": {
+      "n": 2374,
+      "qwk": 0.4123489226345638,
+      "mean_y": 2.8424599831508,
+      "mean_pred": 3.14195450716091
+    },
+    "senior": {
+      "n": 1375,
+      "qwk": 0.45150941124088306,
+      "mean_y": 2.720727272727273,
+      "mean_pred": 2.8123636363636364
+    }
+  },
+  "note": "Reconstructed metadata after JSON serialization fix; CV predictions and model files are the original saved artefacts."
+}

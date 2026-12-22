@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Rescue Radar · PawFund{% endblock %}
+{% block content %}
+<section class="subpage-hero radar-hero">
+  <div class="container radar-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> RescueTriage · adoption-wait model</div>
+      <h1>Who might need<br><em>a louder cheer?</em></h1>
+      <p class="subpage-lede">Rescue Radar sorts the demo rescue profiles by the model-estimated chance of a long wait. It helps rescuers decide where a better photo, a share or a little funding can do the most good — it is never a verdict on an animal.</p>
+      <div class="hero-ctas"><a class="btn btn-coral" href="#radar-list">Browse the Radar <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="{{ url_for('about') }}#models">How it is validated</a></div>
+    </div>
+    <div class="radar-meter-card">
+      <div class="radar-orbit orbit-a"></div>
+      <div class="radar-orbit orbit-b"></div>
+      <div class="radar-paw" aria-hidden="true">🐾</div>
+      <span class="radar-card-label">5-fold out-of-fold QWK</span>
+      <strong>{{ '%.3f'|format(qwk) if qwk else '0.4xx' }}</strong>
+      <p>Two-class baselines, tabular-only and multimodal models are compared in the public notebook.</p>
+      <span class="radar-foot">14,993 labelled profiles · honest nested thresholds</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-radar" id="radar-list">
+  <div class="container">
+    <div class="radar-toolbar">
+      <div class="filter-tabs" role="navigation" aria-label="Filter by species">
+        <a class="{{ 'is-active' if species == 'all' else '' }}" href="{{ url_for('radar', species='all', sort=sort) }}">Everyone</a>
+        <a class="{{ 'is-active' if species == 'dog' else '' }}" href="{{ url_for('radar', species='dog', sort=sort) }}">Dogs</a>
+        <a class="{{ 'is-active' if species == 'cat' else '' }}" href="{{ url_for('radar', species='cat', sort=sort) }}">Cats</a>
+      </div>
+      <div class="sort-tabs">Sort by:
+        <a class="{{ 'is-active' if sort == 'need' else '' }}" href="{{ url_for('radar', species=species, sort='need') }}">Longest wait risk</a>
+        <span>·</span>
+        <a class="{{ 'is-active' if sort == 'appeal' else '' }}" href="{{ url_for('radar', species=species, sort='appeal') }}">Highest appeal</a>
+      </div>
+    </div>
+
+    <div class="radar-grid">
+      {% for p in pets %}
+      <article class="radar-card">
+        <a class="radar-photo" href="{{ url_for('studio', pet_id=p.id) }}">
+          <img src="{{ photo_url(p) }}" alt="{{ p.name }} (historical PetFinder.my demo profile)" loading="lazy">
+          <span class="pick-tag">{{ p.species|capitalize }}</span>
+          <span class="radar-appeal"><strong>{{ p.appeal|round|int }}</strong><small>photo appeal</small></span>
+        </a>
+        <div class="radar-card-body">
+          <div class="radar-name-row"><h2>{{ p.name }}</h2><span class="radar-age">{{ p.age_label }}</span></div>
+          <p class="radar-breed">{{ p.breed }} · {{ p.sex }}{% if p.fee_rm == 0 %} · free adoption{% endif %}</p>
+          <p class="radar-quote">{{ p.campaign_title or p.tagline }}</p>
+          <div class="risk-block">
+            <div class="risk-label"><span>Estimated chance of waiting 3+ months</span><strong>{{ (p.stay_risk * 100)|round|int }}%</strong></div>
+            <div class="risk-track"><span style="width: {{ (p.stay_risk * 100)|round|int }}%"></span></div>
+            <div class="risk-scale"><span>less likely</span><span>more likely</span></div>
+          </div>
+          <div class="radar-card-foot">
+            <a class="btn btn-softbtn" href="{{ url_for('studio', pet_id=p.id) }}">Make a Pawtrait <span aria-hidden="true">→</span></a>
+            <span class="radar-fund"><strong>{{ meal_count(30) }} meals</strong> from an RM30 gift</span>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty-state"><strong>No profiles here yet.</strong><p>Try “Everyone”, or come back once you’ve uploaded a pet.</p></div>
+      {% endfor %}
+    </div>
+    <div class="explain-strip">
+      <div class="explain-icon" aria-hidden="true">i</div>
+      <p><strong>Reading the signal:</strong> RescueTriage uses profile details, description sentiment, prompt text and a frozen image embedding. Its output is a probability-like signal for prioritisation, not a diagnosis; a high score can mean “needs a better photo or a share”, not “unadoptable”. Full error analysis and subgroup checks are in the notebook.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

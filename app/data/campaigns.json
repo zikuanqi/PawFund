@@ -1,0 +1,67 @@
+[
+  {
+    "id": "lola",
+    "name": "Lola’s calm landing",
+    "icon": "🧺",
+    "pet_name": "Lola",
+    "pet_id": "lola",
+    "need_rm": 480,
+    "timeframe": "this week",
+    "urgency": 0.92,
+    "priority": 0.65,
+    "blurb": "A calm, cage-free room and a little patience while Lola settles into her next chapter.",
+    "why": "RescueTriage wait-risk 68% + photo appeal 59/100 + campaign urgency 92%."
+  },
+  {
+    "id": "whisky",
+    "name": "Whisky’s play fund",
+    "icon": "🎾",
+    "pet_name": "Whisky",
+    "pet_id": "whisky",
+    "need_rm": 420,
+    "timeframe": "10 days",
+    "urgency": 0.82,
+    "priority": 0.63,
+    "blurb": "Food, a sturdy ball and a comfy bed for a superstar who’s ready to be someone’s only dog.",
+    "why": "RescueTriage wait-risk 68% + photo appeal 65/100 + campaign urgency 82%."
+  },
+  {
+    "id": "luna",
+    "name": "Luna’s cosy corner",
+    "icon": "🌿",
+    "pet_name": "Luna",
+    "pet_id": "luna",
+    "need_rm": 360,
+    "timeframe": "this week",
+    "urgency": 0.78,
+    "priority": 0.54,
+    "blurb": "Nourishing food, a soft bed and a quiet indoor corner for Luna and her fluffy tail.",
+    "why": "RescueTriage wait-risk 50% + photo appeal 51/100 + campaign urgency 78%."
+  },
+  {
+    "id": "mimi",
+    "name": "Mimi’s gentle restart",
+    "icon": "🩹",
+    "pet_name": "Mimi",
+    "pet_id": "mimi",
+    "need_rm": 450,
+    "timeframe": "this week",
+    "urgency": 0.74,
+    "priority": 0.48,
+    "blurb": "Healthy meals and a quiet room while Mimi’s paw heals and her confidence grows.",
+    "why": "RescueTriage wait-risk 45% + photo appeal 62/100 + campaign urgency 74%."
+  },
+  {
+    "id": "jasz",
+    "name": "Jasz’s apartment kit",
+    "icon": "🧸",
+    "pet_name": "Jasz",
+    "pet_id": "jasz",
+    "need_rm": 400,
+    "timeframe": "7 days",
+    "urgency": 0.66,
+    "priority": 0.5,
+    "blurb": "A soft bed, food and a few calm days while Jasz gets used to a new place.",
+    "why": "RescueTriage wait-risk 57% + photo appeal 79/100 + campaign urgency 66%."
+  }
+]

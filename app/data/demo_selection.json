@@ -1,0 +1,148 @@
+{
+  "note": "Human-reviewed demo subset. Display names, short descriptions and illustrative campaign details are for the hackathon demo only; source PetIDs preserve traceability. These are historical starter-data profiles, not live PetFinder.my listings.",
+  "pets": [
+    {
+      "source_pet_id": "924cc5438",
+      "id": "sunday",
+      "display_name": "Sunday",
+      "vibe": "sunbeam",
+      "campaign_title": "Sunday’s next chapter starts with a warm hello.",
+      "description": "Found lost in OUG, Kuala Lumpur, over a weekend — and already melting hearts. Sunday is a cool, well-behaved dude looking for a place to call his own."
+    },
+    {
+      "source_pet_id": "e486185f9",
+      "id": "norman",
+      "display_name": "Norman",
+      "vibe": "cuddle",
+      "campaign_title": "Norman is ready to manja his way into a family.",
+      "description": "A ginger kitten with the bluest, brightest eyes and a cheeky streak as wide as his whiskers. Norman is ready to find a family to curl up with — and to help the rescue keep going."
+    },
+    {
+      "source_pet_id": "839404d8c",
+      "id": "mochi",
+      "display_name": "Mochi",
+      "vibe": "gentle",
+      "campaign_title": "Mochi knows sit, stay and how to steal a heart.",
+      "description": "A well-trained little gentleman who knows sit, stay and come — and never turns down a bit of fruit. His family now travels often for work and is looking for a loving home where he can settle in properly."
+    },
+    {
+      "source_pet_id": "6774f84e3",
+      "id": "mimi",
+      "display_name": "Mimi",
+      "vibe": "gentle",
+      "campaign_title": "Mimi has big round eyes and a soft place waiting.",
+      "description": "Found in an office area with a sore paw, Mimi has been checked by a vet and is now a very domesticated beauty with huge round eyes. She’s looking for a patient home that can give her time and care."
+    },
+    {
+      "source_pet_id": "17ba1d7ce",
+      "id": "milo",
+      "display_name": "Milo",
+      "vibe": "sunbeam",
+      "campaign_title": "Milo is small, golden and ready for his next game.",
+      "description": "A golden-coated toy poodle who is active, playful and rather good at being adorable. His family has run out of time to care for him and hopes to find an attentive new home."
+    },
+    {
+      "source_pet_id": "fc2012c7e",
+      "id": "sushi",
+      "display_name": "Sushi",
+      "vibe": "explorer",
+      "campaign_title": "Sushi is looking for a park-date partner.",
+      "description": "Playful, friendly and always up for a park date. Her family is returning to East Malaysia and can’t take her along, so she’s hoping for a new adventure buddy."
+    },
+    {
+      "source_pet_id": "3f4e4f83f",
+      "id": "gucci",
+      "display_name": "Gucci",
+      "vibe": "gentle",
+      "campaign_title": "Gucci has refined tastes and room for a calm home.",
+      "description": "A friendly, mostly indoor Persian who adores soft food and gentle company. She was rescued from a tricky spot and is ready for a calm, cosy home where her food is easy to chew."
+    },
+    {
+      "source_pet_id": "f6d2c9972",
+      "id": "snowy",
+      "display_name": "Snowy",
+      "vibe": "cuddle",
+      "campaign_title": "Snowy is a little cloud looking for a forever lap.",
+      "description": "Found on the street, this sweet white kitten is extremely friendly and loves a gentle pat and a tummy rub. He’s ready for a forever home full of love and care."
+    },
+    {
+      "source_pet_id": "b2b3baca1",
+      "id": "whisky",
+      "display_name": "Whisky",
+      "vibe": "sunbeam",
+      "campaign_title": "Whisky is a ball-catching superstar without a team yet.",
+      "description": "A ball-catching superstar who loves sports and human friends of every age. Whisky would prefer to be the only dog in his castle, thank you very much."
+    },
+    {
+      "source_pet_id": "15956c89f",
+      "id": "lola",
+      "display_name": "Lola",
+      "vibe": "gentle",
+      "campaign_title": "Lola is searching for a calm, cage-free kingdom.",
+      "description": "A house cat since birth who is looking for a calm home where she can roam freely and never be caged. Her temporary guardian is looking for a serious, caring adopter."
+    },
+    {
+      "source_pet_id": "f35683806",
+      "id": "luna",
+      "display_name": "Luna",
+      "vibe": "cuddle",
+      "campaign_title": "Luna brings a fluffy tail and a gentle heart.",
+      "description": "A gentle, well-behaved mum with a lovely thick coat and a fluffy tail. Luna is spayed, loves head pats and tummy rubs, and would be happiest as an indoor-only lady with plenty of company."
+    },
+    {
+      "source_pet_id": "ef14861df",
+      "id": "jasz",
+      "display_name": "Jasz",
+      "vibe": "explorer",
+      "campaign_title": "Jasz is a quiet gentleman looking for a soft landing.",
+      "description": "A friendly, well-behaved schnauzer who rarely barks and settles easily into new places and people. Apartment life might suit this gentle soul just fine."
+    }
+  ],
+  "campaigns": [
+    {
+      "pet_id": "lola",
+      "name": "Lola’s calm landing",
+      "icon": "🧺",
+      "need_rm": 480,
+      "timeframe": "this week",
+      "urgency": 0.92,
+      "blurb": "A calm, cage-free room and a little patience while Lola settles into her next chapter."
+    },
+    {
+      "pet_id": "whisky",
+      "name": "Whisky’s play fund",
+      "icon": "🎾",
+      "need_rm": 420,
+      "timeframe": "10 days",
+      "urgency": 0.82,
+      "blurb": "Food, a sturdy ball and a comfy bed for a superstar who’s ready to be someone’s only dog."
+    },
+    {
+      "pet_id": "luna",
+      "name": "Luna’s cosy corner",
+      "icon": "🌿",
+      "need_rm": 360,
+      "timeframe": "this week",
+      "urgency": 0.78,
+      "blurb": "Nourishing food, a soft bed and a quiet indoor corner for Luna and her fluffy tail."
+    },
+    {
+      "pet_id": "mimi",
+      "name": "Mimi’s gentle restart",
+      "icon": "🩹",
+      "need_rm": 450,
+      "timeframe": "this week",
+      "urgency": 0.74,
+      "blurb": "Healthy meals and a quiet room while Mimi’s paw heals and her confidence grows."
+    },
+    {
+      "pet_id": "jasz",
+      "name": "Jasz’s apartment kit",
+      "icon": "🧸",
+      "need_rm": 400,
+      "timeframe": "7 days",
+      "urgency": 0.66,
+      "blurb": "A soft bed, food and a few calm days while Jasz gets used to a new place."
+    }
+  ]
+}

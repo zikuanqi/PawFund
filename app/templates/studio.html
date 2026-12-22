@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}{{ pet.name }}’s Pawtrait · PawFund{% endblock %}
+{% block content %}
+<section class="studio-page">
+  <div class="container">
+    <div class="studio-topline">
+      <a class="back-link" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Back to the studio</a>
+      <span class="studio-step">Pawtrait Studio <span class="step-sep">/</span> your free card is ready</span>
+    </div>
+
+    <div class="studio-grid">
+      <div class="studio-visual">
+        <div class="pawtrait-stage">
+          <div class="pawtrait-frame">
+            <canvas id="pawtrait-canvas" width="1080" height="1350"
+                    data-pet='{{ paw_json|tojson }}'
+                    role="img" aria-label="A custom Pawtrait card for {{ pet.name }}">
+              <noscript><img src="{{ photo_url(pet) }}" alt="{{ pet.name }}"></noscript>
+            </canvas>
+          </div>
+          <span class="stage-tape tape-a" aria-hidden="true"></span>
+          <span class="stage-tape tape-b" aria-hidden="true"></span>
+        </div>
+        <div class="style-picker" aria-label="Choose a Pawtrait palette">
+          <span class="mini-label">Give it a mood</span>
+          <div class="style-swatches">
+            <button type="button" class="swatch swatch-sunbeam {{ 'is-active' if style == 'sunbeam' else '' }}" data-paw-style="sunbeam" aria-label="Sunbeam palette"><span></span></button>
+            <button type="button" class="swatch swatch-mint {{ 'is-active' if style == 'mint' else '' }}" data-paw-style="mint" aria-label="Mint palette"><span></span></button>
+            <button type="button" class="swatch swatch-lilac {{ 'is-active' if style == 'lilac' else '' }}" data-paw-style="lilac" aria-label="Lilac palette"><span></span></button>
+            <button type="button" class="swatch swatch-ink {{ 'is-active' if style == 'ink' else '' }}" data-paw-style="ink" aria-label="Ink palette"><span></span></button>
+          </div>
+          <span class="style-name" data-style-name>{{ style|capitalize }}</span>
+        </div>
+        <div class="canvas-actions">
+          <button type="button" class="btn btn-ink" data-paw-download="free">Download free card <span aria-hidden="true">↓</span></button>
+          {% if plus_done %}
+            <button type="button" class="btn btn-coral" data-paw-download="hd">Download 4K Plus <span aria-hidden="true">↓</span></button>
+          {% else %}
+            <span class="hd-lock"><span aria-hidden="true">✦</span> 4K is part of Plus</span>
+          {% endif %}
+        </div>
+        <p class="canvas-hint">Drawn in your browser — no round-trip to an image API. The preview is 1080 × 1350; Plus exports at 2160 × 2700.</p>
+      </div>
+
+      <div class="studio-info">
+        <div class="eyebrow"><span class="eyebrow-star">✦</span> {{ 'Your companion' if is_own else 'Rescue spotlight' }} · {{ pet.serial }}</div>
+        <h1>{{ pet.name }} <em>{{ 'is officially iconic.' if is_own else 'has a little something.' }}</em></h1>
+        <p class="studio-lede">{{ pet.age_label }}{% if pet.sex %} · {{ pet.sex }}{% endif %}{% if pet.breed %} · {{ pet.breed }}{% endif %}{% if pet.fee_rm is defined %} · {% if pet.fee_rm == 0 %}Free adoption{% else %}RM{{ pet.fee_rm }} fee{% endif %}{% endif %}</p>
+        <p class="studio-desc">{{ pet.description }}</p>
+
+        <div class="traits-row" aria-label="Pawsonality traits">
+          <span class="trait-kicker">Pawsonality</span>
+          {% for trait in pet.traits %}<span class="trait-pill">{{ trait }}</span>{% endfor %}
+          <span class="archetype-label">{{ pet.archetype }}</span>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="score-top"><span class="soft-label">Photo appeal</span><span class="score-badge">{{ pet.appeal_band }}</span></div>
+            <div class="score-number">{{ pet.appeal|round|int }}<small>/100</small></div>
+            <div class="score-bar"><span style="width: {{ pet.appeal|round|int }}%"></span></div>
+            <p>{{ pet.photo_tip }}</p>
+            <span class="score-foot">PawAppeal · MobileNetV3 + image stats</span>
+          </div>
+          {% if not is_own %}
+          <div class="score-card score-card-amber">
+            <div class="score-top"><span class="soft-label">Wait-risk signal</span><span class="score-badge badge-warm">RescueTriage</span></div>
+            <div class="score-number">{{ (pet.stay_risk * 100)|round|int }}<small>%</small></div>
+            <div class="score-bar score-bar-warm"><span style="width: {{ (pet.stay_risk * 100)|round|int }}%"></span></div>
+            <p>Model-estimated chance this pet waits 3+ months based on profile and photo. A nudge, not a label.</p>
+            <span class="score-foot">Used to sort Rescue Radar · never shown to adopters as a verdict</span>
+          </div>
+          {% else %}
+          <div class="score-card score-card-amber">
+            <div class="score-top"><span class="soft-label">Made for sharing</span><span class="score-badge badge-warm">Pawtrait</span></div>
+            <div class="score-number">4<small> palettes</small></div>
+            <div class="score-bar score-bar-warm"><span style="width: 88%"></span></div>
+            <p>Your photo stays private to this session. EXIF location data is stripped before it is stored.</p>
+            <span class="score-foot">No face recognition · no public gallery · no ads</span>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="giving-panel" id="giving">
+          <div class="giving-head">
+            <div><span class="soft-label">Turn this moment into a meal</span><h2>Send a little care.</h2></div>
+            <div class="suggest-bubble"><span>GiveWise suggests</span><strong>RM{{ ask.recommended_ask }}</strong></div>
+          </div>
+          <p class="giving-intro">GiveWise chooses from four fair asks using your visit context — never a countdown, never a guilt trip. Pick whatever feels right.</p>
+          {% set matched = ([ask.recommended_ask, sponsor.per_gift_cap_rm, sponsor.remaining_rm]|min) if sponsor else 0 %}
+          <form method="post" action="{{ url_for('donate') }}" class="donate-form" data-donate-form
+                data-sponsor-cap="{{ sponsor.per_gift_cap_rm if sponsor else 0 }}"
+                data-sponsor-remaining="{{ sponsor.remaining_rm if sponsor else 0 }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="client_token" value="{{ new_token() }}">
+            <input type="hidden" name="pet_id" value="{{ pet.id }}">
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="amount" id="donate-amount" value="{{ ask.recommended_ask }}" data-donate-amount>
+            <div class="amount-row" role="group" aria-label="Choose a gift amount">
+              {% for a in ask_grid %}
+              <button type="button" class="amount-chip {{ 'is-rec' if a == ask.recommended_ask else '' }}" data-amount="{{ a }}">
+                <span class="amount-main">RM{{ a }}</span>
+                {% if a == ask.recommended_ask %}<span class="rec-mark">Suggested</span>{% endif %}
+              </button>
+              {% endfor %}
+            </div>
+            <div class="impact-preview" data-impact-preview>
+              <span class="impact-icon" aria-hidden="true">🍲</span>
+              <span><strong>≈ {{ meal_count(ask.recommended_ask + matched) }} meals</strong> mapped to {{ pet.name }}’s rescue cause{% if sponsor %} — {{ sponsor.name }} adds RM{{ matched }} match{% endif %}.</span>
+            </div>
+            <div class="donate-row">
+              <label class="field optional-field"><span>Display name <small>· optional</small></span>
+                <input type="text" name="display_name" maxlength="32" placeholder="e.g. Aisyah" autocomplete="given-name">
+              </label>
+              <button type="submit" class="btn btn-coral btn-lg btn-wide donate-submit">Send RM<span data-donate-label>{{ ask.recommended_ask }}</span> <small>· simulated</small></button>
+            </div>
+            {% if sponsor %}
+            <div class="sponsor-strip">
+              <span class="sponsor-logo">{{ sponsor.name[0] }}</span>
+              <span><strong>{{ sponsor.name }}</strong> is matching gifts up to RM{{ sponsor.per_gift_cap_rm }} from a RM{{ sponsor.remaining_rm }} remaining pool. Simulated sponsor.</span>
+            </div>
+            {% endif %}
+            <p class="form-note"><span aria-hidden="true">🔒</span> Demo checkout — no card details, no real charge. Every simulated ringgit is recorded in the public ledger on this device. <a href="{{ url_for('about') }}#payments">How money moves in production →</a></p>
+          </form>
+        </div>
+
+        <div class="premium-panel">
+          <div class="premium-copy">
+            <span class="soft-label">Premium feature · RM{{ premium_price }}</span>
+            <h3>Keep it forever in 4K.</h3>
+            <p>All four palettes, a print-ready 2160 × 2700 PNG and a clean collector’s footer. It’s a digital keepsake — no shipping, no storage, no extra API call.</p>
+          </div>
+          {% if plus_done %}
+            <div class="premium-done">
+              <span class="plus-tick">✓ Plus unlocked</span>
+              <a class="text-link" href="{{ url_for('receipt', donation_id=plus_receipt) }}">View receipt</a>
+              <button type="button" class="btn btn-ink" data-paw-download="hd">Download 4K <span aria-hidden="true">↓</span></button>
+            </div>
+          {% else %}
+            <form method="post" action="{{ url_for('premium') }}" class="premium-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="pet_id" value="{{ pet.id }}">
+              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn btn-ink">Unlock Pawtrait Plus <span aria-hidden="true">✦</span></button>
+              <span class="tiny-print">Simulated purchase · no charge</span>
+            </form>
+          {% endif %}
+        </div>
+
+        <div class="studio-share">
+          <button type="button" class="btn btn-ghost" data-share-btn>Share my Pawtrait <span class="points-hint">+5 Paws</span></button>
+          <button type="button" class="btn btn-ghost" data-copy-url>Copy link</button>
+          <span class="share-note">Sharing shows the card, not your account.</span>
+        </div>
+        <p class="studio-privacy">
+          {% if is_own %}Your uploaded photo is stored only for this demo session and can be cleared with browser storage. Never used to train the public model.{% else %}This is a historical starter-dataset profile shown for the hackathon demo — not a live PetFinder.my listing. Photos are credited in our <a href="{{ url_for('about') }}#data">data notes</a>.{% endif %}
+        </p>
+      </div>
+    </div>
+
+    {% if others %}
+    <div class="more-pets">
+      <div class="more-head"><div><span class="soft-label">Keep the good going</span><h2>More faces, more reasons.</h2></div><a class="text-link" href="{{ url_for('radar') }}">Open Rescue Radar <span aria-hidden="true">→</span></a></div>
+      <div class="more-grid">
+        {% for p in others %}
+        <a class="mini-pet-card" href="{{ url_for('studio', pet_id=p.id) }}">
+          <img src="{{ photo_url(p) }}" alt="{{ p.name }} (demo rescue profile)" loading="lazy">
+          <div><strong>{{ p.name }}</strong><span>{{ p.age_label }} · {{ p.species|capitalize }}</span></div>
+          <span class="mini-pet-arrow" aria-hidden="true">→</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='pawtrait.js') }}" defer></script>
+{% endblock %}

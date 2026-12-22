@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+{% block title %}PawFund — turn a cute moment into a second chance{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> PetFinder.my · AI Fur Good hackathon</div>
+      <h1>Turn a cute moment into a <em>second chance.</em></h1>
+      <p class="hero-lede">Make a free Pawtrait of your pet or a rescue animal. Share the joy, rally your pack, and send a meal to a shelter animal who needs it.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral btn-lg" href="#studio">Make a free Pawtrait <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <ul class="hero-trust" role="list">
+        <li><span class="tiny-check">✓</span> Free, no sign-up</li>
+        <li><span class="tiny-check">✓</span> 30-second flow</li>
+        <li><span class="tiny-check">✓</span> No paid AI APIs</li>
+      </ul>
+      <p class="tiny-print">*In this demo every simulated gift is mapped 100% to a rescue cause. No real payment is taken.</p>
+    </div>
+
+    <div class="hero-art" aria-label="Example Pawtrait cards">
+      {% if pets %}
+      <div class="hero-blob" aria-hidden="true"></div>
+      <svg class="hero-doodle doodle-one" viewBox="0 0 80 80" aria-hidden="true"><path d="M39 60c-12-12-28-8-28 6 0 10 14 22 28 28 14-6 28-18 28-28 0-14-16-18-28-6Z" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="35" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="41" cy="24" r="8.5" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="62" cy="36" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+      <div class="hero-card hero-card-main">
+        <div class="hero-photo-wrap">
+          <img src="{{ photo_url(pets[0]) }}" alt="{{ pets[0].name }}, a rescue pet from the demo profile set">
+          <span class="hero-card-stamp">ADOPT ME<br><small>demo profile</small></span>
+        </div>
+        <div class="hero-card-info">
+          <div><span class="mini-label">Meet</span><strong>{{ pets[0].name }}</strong></div>
+          <span class="chip chip-light">{{ pets[0].species|capitalize }}</span>
+        </div>
+      </div>
+      <div class="hero-card hero-card-mini">
+        <div class="mini-card-top"><span class="mini-label">Pawtrait no. {{ pets[0].serial or 'PF-0421' }}</span><span class="tiny-star">✦</span></div>
+        <img src="{{ photo_url(pets[0]) }}" alt="" aria-hidden="true">
+        <div class="mini-card-name">{{ pets[0].name }}</div>
+        <div class="mini-card-tags"><span>{{ (pets[0].traits or ['Loyal heart'])[0] }}</span><span>{{ (pets[0].traits or ['Cuddle bug'])[-1] }}</span></div>
+        <div class="mini-card-foot"><span>Photo appeal</span><strong>{{ pets[0].appeal|round|int }}<small>/100</small></strong></div>
+      </div>
+      <div class="hero-sticker sticker-meal"><span class="sticker-icon">🍽</span><strong>RM10</strong><span>≈ 3 meals</span></div>
+      <div class="hero-sticker sticker-ai"><span class="sticker-icon">⚡</span><strong>0</strong><span>LLM API bills</span></div>
+      <div class="hero-float-chip"><span class="pulse-dot"></span> A neighbour just got a Pawtrait</div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="container hero-meta">
+    <div class="meta-item"><strong>3</strong><span>classical ML models doing real work</span></div>
+    <div class="meta-item"><strong>0</strong><span>paid APIs in the request path</span></div>
+    <div class="meta-item"><strong>100%</strong><span>of demo gifts mapped to a cause</span></div>
+    <div class="meta-item"><strong>CPU</strong><span>only — tiny hosting bill</span></div>
+  </div>
+</section>
+
+<section class="section-pet-pick" id="studio">
+  <div class="container">
+    <div class="section-head split-head">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-star">✦</span> Start in seconds</div>
+        <h2>Pick a rescue pet.<br><em>Or bring your own.</em></h2>
+      </div>
+      <p class="section-lede">Every card is a little act of love. We’ll turn a photo into a shareable Pawtrait and quietly show you how much that pet could use a hand.</p>
+    </div>
+
+    {% if pets %}
+    <div class="pet-strip">
+      {% for pet in pets %}
+      <a class="pick-card" href="{{ url_for('studio', pet_id=pet.id) }}">
+        <div class="pick-photo">
+          <img src="{{ photo_url(pet) }}" alt="{{ pet.name }}, {{ pet.breed }} (demo rescue profile)" loading="lazy">
+          <span class="pick-tag">{{ pet.species|capitalize }}</span>
+          <span class="pick-need">Needs a boost <strong>{{ (pet.stay_risk*100)|round|int }}%</strong></span>
+        </div>
+        <div class="pick-body">
+          <div class="pick-title-row"><h3>{{ pet.name }}</h3><span class="pick-appeal">{{ pet.appeal|round|int }}<small> appeal</small></span></div>
+          <p>{{ pet.age_label }} · {{ pet.sex }}{% if pet.fee_rm == 0 %} · Free adoption{% else %} · RM{{ pet.fee_rm }} fee{% endif %}</p>
+          <span class="pick-cta">Make a Pawtrait <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="upload-panel" id="upload">
+      <div class="upload-copy">
+        <span class="soft-label">Your turn</span>
+        <h3>Your pet’s turn in the spotlight.</h3>
+        <p>Upload one clear photo and tell us their name. Our image model reads the picture on our server, not your feed or your contacts — and strips location metadata before saving.</p>
+        <ul class="tick-list">
+          <li>Free Pawtrait preview to share</li>
+          <li>AI-estimated photo appeal + a practical tip</li>
+          <li>Optional RM12 upgrade: 4K keepsake pack</li>
+        </ul>
+        <div class="upload-mini-facts">
+          <div><strong>≈ 0.2 sec</strong><span>photo scoring</span></div>
+          <div><strong>8 MB max</strong><span>JPEG · PNG · WebP</span></div>
+          <div><strong>Never sold</strong><span>or used for ads</span></div>
+        </div>
+      </div>
+      <form class="upload-form" method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" data-upload-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="upload-drop" for="photo-input">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong data-file-label>Drop a photo here, or click to choose</strong><small>JPEG, PNG or WebP · one pet looks best · up to 8 MB</small></span>
+          <input id="photo-input" type="file" name="photo" accept="image/jpeg,image/png,image/webp" required data-file-input>
+        </label>
+        <div class="form-grid">
+          <label class="field"><span>Pet’s name</span><input type="text" name="name" maxlength="24" placeholder="e.g. Milo" required></label>
+          <label class="field"><span>They are a…</span>
+            <select name="species"><option value="dog">Dog</option><option value="cat">Cat</option><option value="other">Other small friend</option></select>
+          </label>
+          <label class="field"><span>Their vibe</span>
+            <select name="vibe">
+              <option value="sunbeam">☀️ Playful sunbeam</option>
+              <option value="cuddle">🫶 Cuddle bug</option>
+              <option value="gentle">🌿 Gentle soul</option>
+              <option value="explorer">🧭 Little explorer</option>
+            </select>
+          </label>
+          <label class="field"><span>One thing they love <small>(optional)</small></span><input type="text" name="description" maxlength="160" placeholder="Belly rubs &amp; chasing sunbeams"></label>
+        </div>
+        <button type="submit" class="btn btn-coral btn-lg btn-wide">Create my free Pawtrait <span aria-hidden="true">→</span></button>
+        <p class="form-note"><span class="tiny-lock">🔒</span> Demo only. Your photo is processed on this server, EXIF is removed, and only your session can see the result.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section-how" id="how">
+  <div class="container">
+    <div class="section-head centered-head">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Cute → care, in three beats</div>
+      <h2>One tiny loop.<br><em>Three kinds of good.</em></h2>
+    </div>
+    <div class="how-grid">
+      <article class="how-card how-card-one">
+        <div class="how-top"><span class="how-no">01</span><span class="how-emoji" aria-hidden="true">📸</span></div>
+        <h3>Make it</h3>
+        <p>Pick a rescue pet or upload your own. PawAppeal reads the photo and turns it into a collectible Pawtrait — complete with a gentle Pawpularity score and a Pawsonality.</p>
+        <div class="how-foot"><span class="mini-chip">PawAppeal model</span><span class="mini-chip">No generative API</span></div>
+      </article>
+      <article class="how-card how-card-two">
+        <div class="how-top"><span class="how-no">02</span><span class="how-emoji" aria-hidden="true">📣</span></div>
+        <h3>Share it</h3>
+        <p>Send your card to friends, join a Pack and keep a tiny daily streak. Every share earns Paws — and a local sponsor turns the week’s top Paws into matched ringgit.</p>
+        <div class="how-foot"><span class="mini-chip">Packs &amp; streaks</span><span class="mini-chip">Sponsor match</span></div>
+      </article>
+      <article class="how-card how-card-three">
+        <div class="how-top"><span class="how-no">03</span><span class="how-emoji" aria-hidden="true">🍲</span></div>
+        <h3>Send it</h3>
+        <p>Give RM10, 20, 30 or 50. GiveWise suggests a fair amount for your visit, Rescue Radar shows who may wait longest, and every ringgit is written to a traceable ledger.</p>
+        <div class="how-foot"><span class="mini-chip">GiveWise ask</span><span class="mini-chip">RescueTriage</span></div>
+      </article>
+    </div>
+    <div class="flow-line" aria-hidden="true"><span>Photo</span><i>→</i><span>Pawtrait</span><i>→</i><span>Pack</span><i>→</i><span>GiveWise ask</span><i>→</i><span>Meals</span></div>
+  </div>
+</section>
+
+<section class="section-brain">
+  <div class="container brain-grid">
+    <div class="brain-copy">
+      <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-star">✦</span> The giving brain</div>
+      <h2>Cute is the hook.<br><em>Science is the engine.</em></h2>
+      <p>No prompt-engineering theatre. Three small, classical models do real work at near-zero cost — and each one is validated in a public notebook.</p>
+      <a class="text-link light-link" href="{{ url_for('about') }}#models">Read the model cards &amp; validation <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="brain-cards">
+      <div class="brain-card">
+        <div class="brain-kicker"><span class="brain-dot coral-dot"></span> RescueTriage</div>
+        <strong class="brain-num">{{ '%.3f'|format(qwk) if qwk else '0.4xx' }}<small> QWK</small></strong>
+        <p>Predicts how long a pet may wait, so the Radar can nudge the animals who need a better photo or a louder cheer.</p>
+        <span class="brain-tag">14,993 labelled profiles · 5-fold CV</span>
+      </div>
+      <div class="brain-card">
+        <div class="brain-kicker"><span class="brain-dot yellow-dot"></span> PawAppeal</div>
+        <strong class="brain-num">{{ '%.1f'|format(appeal_rmse) if appeal_rmse else '19.x' }}<small> RMSE</small></strong>
+        <p>Reads photo composition and gives an honest, useful photo tip — the score that powers every Pawtrait.</p>
+        <span class="brain-tag">9,912 photos · CPU MobileNetV3 + LightGBM</span>
+      </div>
+      <div class="brain-card">
+        <div class="brain-kicker"><span class="brain-dot mint-dot"></span> GiveWise</div>
+        <strong class="brain-num">RM0<small> per call</small></strong>
+        <p>Chooses a fair suggested ask from four pre-approved amounts using visit context. Simulated in the demo ledger.</p>
+        <span class="brain-tag">Synthetic pilot logs · DR-evaluated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-packs-teaser">
+  <div class="container packs-teaser-grid">
+    <div class="teaser-copy">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Doing good, together</div>
+      <h2>Good feels better<br><em>with your people.</em></h2>
+      <p>Form a Pack, pool your daily Paws, and see your crew climb the weekly board. It’s low-pressure, a little bit competitive, and very hard to do quietly.</p>
+      <a class="btn btn-ink" href="{{ url_for('packs') }}">Meet the Packs <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="teaser-board">
+      <div class="board-head"><span>This week’s pack board</span><span class="live-pill"><span class="pulse-dot"></span> live in demo</span></div>
+      {% for row in leaderboard %}
+      <div class="board-row {{ 'is-yours' if pack and pack.id == row.id else '' }}">
+        <span class="board-rank">{{ '%02d'|format(loop.index) }}</span>
+        <span class="board-emblem">{{ row.emblem }}</span>
+        <span class="board-name">{{ row.name }}{% if pack and pack.id == row.id %} <small>· yours</small>{% endif %}</span>
+        <span class="board-points">{{ row.points }} <small>Paws</small></span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-cost">
+  <div class="container cost-grid">
+    <div class="cost-copy">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Lean by design</div>
+      <h2>More goes to meals.<br><em>Less goes to servers.</em></h2>
+      <p>PawFund runs on one tiny CPU app and a pre-trained vision encoder. No per-token bills, no image-generation API, no GPU. The cards are drawn in your browser; the brain lives on about $5 of hosting a month.</p>
+      <a class="text-link" href="{{ url_for('about') }}#costs">See the cost math <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cost-cards">
+      <div class="cost-big">
+        <span class="soft-label">Operating cost per 1,000 active users</span>
+        <strong>&lt; 2<small>% of modeled funds raised</small></strong>
+        <p>One small always-on instance + nearly free CPU inference. The full model is in the open notebook and cost sheet.</p>
+      </div>
+      <div class="cost-small-grid">
+        <div class="cost-small"><span class="cost-icon">🧠</span><strong>3</strong><span>tiny models,<br>0 external APIs</span></div>
+        <div class="cost-small"><span class="cost-icon">🖼</span><strong>0</strong><span>pennies per<br>Pawtrait drawn</span></div>
+        <div class="cost-small"><span class="cost-icon">🗄</span><strong>1</strong><span>SQLite file<br>≈ zero fixed ops</span></div>
+        <div class="cost-small"><span class="cost-icon">🛡</span><strong>8 MB</strong><span>upload cap<br>+ rate limits</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container final-inner">
+    <div class="final-paw" aria-hidden="true">🐾</div>
+    <div>
+      <div class="eyebrow eyebrow-on-coral"><span class="eyebrow-star">✦</span> Your turn</div>
+      <h2>One photo. One share.<br><em>One more meal.</em></h2>
+    </div>
+    <div class="final-actions">
+      <a class="btn btn-cream btn-lg" href="#studio">Make my Pawtrait <span aria-hidden="true">→</span></a>
+      <p>Free · no sign-up · 30 seconds · a soft spot for rescues optional (but likely).</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Simulated receipt · PawFund{% endblock %}
+{% block content %}
+<section class="receipt-page">
+  <div class="container receipt-wrap">
+    <div class="receipt-card">
+      <div class="receipt-confetti confetti-a" aria-hidden="true">✦</div>
+      <div class="receipt-confetti confetti-b" aria-hidden="true">✧</div>
+      <div class="receipt-top">
+        <span class="receipt-badge"><span class="pulse-dot"></span> Simulated · no charge</span>
+        <span class="receipt-ref">{{ d.id }}</span>
+      </div>
+      {% if d.kind == 'premium' %}
+        <div class="receipt-heart" aria-hidden="true">✦</div>
+        <div class="eyebrow receipt-eyebrow"><span class="eyebrow-star">✦</span> Pawtrait Plus unlocked</div>
+        <h1>You just made {{ pet.name }}’s card <em>a keeper.</em></h1>
+        <p class="receipt-lede">Your simulated RM{{ d.amount_rm }} purchase unlocked all four palettes and the 4K print-ready export. There’s no parcel on its way — just a little more care on its way to the cause.</p>
+        <div class="receipt-pet-row">
+          <img src="{{ photo_url(pet) }}" alt="{{ pet.name }} (demo pet)">
+          <div><span class="soft-label">Keepsake for</span><strong>{{ pet.name }}</strong><span>Pawtrait no. {{ pet.serial or 'PF-0000' }}</span></div>
+        </div>
+        <div class="receipt-lines">
+          <div><span>Pawtrait Plus · digital keepsake</span><strong>RM{{ d.amount_rm }}</strong></div>
+          <div><span>Simulated sponsor match</span><strong>RM{{ d.match_amount_rm }}</strong></div>
+          <div class="receipt-total"><span>Mapped to the cause</span><strong>RM{{ d.amount_rm + d.match_amount_rm }}</strong></div>
+        </div>
+        <div class="receipt-actions">
+          <a class="btn btn-coral btn-lg" href="{{ url_for('studio', pet_id=pet.id) }}">Download your 4K Pawtrait <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="{{ url_for('packs') }}">Visit the Packs</a>
+        </div>
+        <p class="form-note receipt-note">The download button lives on your Pawtrait page now. It’s yours to print, share or keep.</p>
+      {% else %}
+        <div class="receipt-heart" aria-hidden="true">♥</div>
+        <div class="eyebrow receipt-eyebrow"><span class="eyebrow-star">✦</span> Simulated gift recorded</div>
+        <h1>That’s a little more <em>care in the world.</em></h1>
+        <p class="receipt-lede">Your simulated RM{{ d.amount_rm }} gift has been written to the ledger for {{ pet.name }}’s rescue cause. No real money moved — but the math of where it would go is right here.</p>
+        <div class="receipt-pet-row">
+          <img src="{{ photo_url(pet) }}" alt="{{ pet.name }} (demo pet)">
+          <div><span class="soft-label">Going to</span><strong>{{ pet.name }}’s rescue cause</strong><span>{% if pet.is_own %}Your chosen cause{% else %}Historical PetFinder.my demo profile{% endif %}</span></div>
+        </div>
+        <div class="receipt-lines">
+          <div><span>Your simulated gift</span><strong>RM{{ d.amount_rm }}</strong></div>
+          <div><span>{{ d.sponsor or 'Sponsor' }} match</span><strong>RM{{ d.match_amount_rm }}</strong></div>
+          <div class="receipt-total"><span>Total care mapped</span><strong>RM{{ d.amount_rm + d.match_amount_rm }}</strong></div>
+        </div>
+        <div class="receipt-impact">
+          <span class="receipt-impact-icon" aria-hidden="true">🍲</span>
+          <div><strong>≈ {{ meals }} meals</strong><span>using a planning estimate of RM{{ '%.2f'|format(3.5) }} per meal. An illustration, not a guarantee.</span></div>
+        </div>
+        <div class="receipt-actions">
+          <a class="btn btn-coral btn-lg" href="{{ url_for('studio', pet_id=pet.id) }}">Back to {{ pet.name }}’s Pawtrait <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="{{ url_for('packs') }}">Turn Paws into a pack win</a>
+        </div>
+        <p class="receipt-thanks">You earned <strong>+{{ d.amount_rm * 2 }} Paws</strong>{% if pack %} for <strong>{{ pack.name }}</strong>{% else %} — join a Pack to put them on the board{% endif %}. Thank you for playing the good kind of game.</p>
+      {% endif %}
+      <div class="receipt-fine">
+        <span>Ref {{ d.id }}</span><span>Status: {{ d.status }}</span><span>Demo checkout · no card data collected</span>
+      </div>
+    </div>
+    <div class="receipt-aside">
+      <div class="aside-card"><span class="soft-label">What’s simulated?</span><p>The payment, the sponsor match pool and the PetFinder.my campaign routing. The models, the ledger logic, bot guards and the card’s 4K export are working code.</p><a class="text-link" href="{{ url_for('about') }}#payments">Read the trust notes <span aria-hidden="true">→</span></a></div>
+      <div class="aside-card aside-card-tip"><span class="soft-label">Next tiny act</span><p>Share {{ pet.name }}’s Pawtrait with one friend who needs a smile today. That’s +5 Paws and one more pair of eyes on a rescue pet.</p><a class="btn btn-ink btn-wide" href="{{ url_for('studio', pet_id=pet.id) }}">Share the card <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

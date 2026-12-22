@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pawfund-demo
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: PAWFUND_PORT
+        value: "10000"
+      - key: PAWFUND_SECRET_KEY
+        generateValue: true
+      - key: PAWFUND_DB
+        value: /data/pawfund.db
+      - key: PAWFUND_UPLOADS
+        value: /data/uploads
+    disk:
+      name: pawfund-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,4 @@
+scenario,active_users_month,hosting_rm_month,inference_rm_per_1000_users,storage_etc_rm_month,total_cost_rm_month,gift_conversion_pct,avg_gift_rm,premium_attach_pct,premium_price_rm,gift_funds_rm,premium_funds_rm,expected_funds_rm,cost_as_pct_of_funds,break_even_active_users
+base_sensitivity,100,25,0.06,0.3,25.31,4.0,31.2,1.5,12,124.8,18.0,142.8,17.72,17.7
+base_sensitivity,1000,25,0.06,0.3,25.36,4.0,31.2,1.5,12,1248.0,180.0,1428.0,1.78,17.8
+base_sensitivity,10000,60,0.06,0.3,60.9,4.0,31.2,1.5,12,12480.0,1800.0,14280.0,0.43,42.6

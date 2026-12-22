@@ -1,0 +1,24 @@
+{
+  "published_at_local": "2026-12-22T13:55:06+08:00",
+  "kaggle_owner": "zikuanqi",
+  "notebook": {
+    "title": "PawFund validation notebook",
+    "url": "https://www.kaggle.com/code/zikuanqi/pawfund-validation-notebook",
+    "slug": "zikuanqi/pawfund-validation-notebook",
+    "kernel_id": 153998734,
+    "version": 1,
+    "is_private": false,
+    "status": "KernelWorkerStatus.COMPLETE",
+    "final_check": "Notebook check passed",
+    "run_log": "reports/kaggle_notebook_run.log",
+    "visual_html_output": true
+  },
+  "dataset": {
+    "title": "PawFund processed evidence cache (sanitized)",
+    "url": "https://www.kaggle.com/datasets/zikuanqi/pawfund-processed",
+    "slug": "zikuanqi/pawfund-processed",
+    "is_private": false,
+    "status": "ready",
+    "note": "Sanitized evaluation cache; PetID removed from OOF tables, aggregate summary only, no raw rows/names/descriptions/photos. Kaggle auto-converted .csv.gz files to plain .csv; notebook handles both."
+  }
+}

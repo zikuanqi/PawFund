@@ -1,0 +1,4 @@
+scenario,active_users_month,hosting_rm_month,inference_rm_per_1000_users,storage_etc_rm_month,total_cost_rm_month,gift_conversion_pct,avg_gift_rm,premium_attach_pct,premium_price_rm,gift_funds_rm,premium_funds_rm,expected_funds_rm,cost_as_pct_of_funds,break_even_active_users
+low,1000,32,0.1,0.5,32.6,1.0,20.0,0.4,12,200.0,48.0,248.0,13.15,131.5
+base,1000,25,0.06,0.3,25.36,4.0,31.2,1.5,12,1248.0,180.0,1428.0,1.78,17.8
+high,1000,28,0.08,0.4,28.48,6.0,38.0,3.0,12,2280.0,360.0,2640.0,1.08,10.8

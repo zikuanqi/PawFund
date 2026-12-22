@@ -1,0 +1,41 @@
+Submissions are scored by PetFinder.my and Kaggle reviewers on a 100-point rubric. Each category below is graded from 0 to 4, then scaled to its weight (grade ÷ 4 × weight). For example, a 3 in Data Science & Modeling earns 22.5 of its 30 points.
+
+### Eligibility
+
+To be scored, your submission must:
+
+1. Link to a working digital fundraising system (website, mobile app, or an add-on component, plugin, or service that integrates into PetFinder.my's website or app) that judges can test on fresh inputs. If your system uses paid APIs, you may share a demo video plus a gated or judge-only link so you don't risk runaway public API costs.
+2. Attach a public Kaggle Notebook that runs end to end and contains the data analysis or model behind your system. Websites or apps with no data science or machine learning behind them are not eligible.
+3. Stick to purely digital fundraising (no physical merchandise, warehousing, or delivery logistics) and never scrape or query the live PetFinder.my website or app.
+4. Be submitted as a Kaggle Writeup (up to 1,500 words) before the deadline, including a demo video of 3 minutes or less and an estimate of hosting and inference costs per 1,000 users versus expected funds raised.
+
+### Scoring Rubric
+
+| Category | Weight | What Judges Look For |
+| :--- | :--- | :--- |
+| Data Science & Modeling | 30% | Data science or ML solves a real part of the product rather than being bolted on. Your Kaggle Notebook shows sound validation, sensible baselines, and honest error analysis using an appropriate method (classical ML, statistical models, computer vision, recommenders, or LLMs). |
+| Impact & Viability | 30% | Your system can raise meaningful funds in practice. It shows a viable path from user activity to funding, with realistic reasons for users, pet owners, or sponsors to pay, and practical safeguards against bots or abuse. |
+| Functionality & User Experience | 20% | The system works reliably on new inputs, delivers an intuitive user experience, connects cleanly to the model or analysis in your Notebook, and handles edge cases without breaking. |
+| Operating Cost & Margin | 10% | The system runs at a cost that PetFinder.my, shelters, and individual rescuers can afford. Judges compare your hosting and inference cost per 1,000 users against the funds you expect to raise; cheap classical models, cached outputs, and client-side inference generally score higher than expensive API chains. |
+| Writeup & Demo Video | 10% | Clear explanation of the problem, method, costs, validation results, and limitations, paired with a straightforward demo video of 3 minutes or less. Flashy video editing earns no extra points. |
+
+### Scoring Scale (0 to 4 per Category)
+
+Each category is graded separately on this scale, against what that category assesses:
+
+- 4 (Excellent) - Strong quantitative validation, reliable live system on new inputs, and realistic cost numbers.
+- 3 (Good) - Solid code and validation with workable unit economics and only minor gaps.
+- 2 (Average) - System works, but validation is thin (untested heuristics or unbenchmarked prompts) or revenue and cost assumptions have clear holes.
+- 1 (Poor) - Bolted-on analytics, flaky demo, or unrealistic fundraising math.
+- 0 (Fail) - Missing required evidence, broken demo, or no real analytical work.
+
+### Judging Process
+
+Reviewers first screen all eligible entries on their demo videos, judging how clearly each one shows a working system, to shortlist the Top 100 for technical checks. They then score the shortlisted entries across all five rubric categories.
+
+### Judges
+- [Andy Koh](https://AndyKoh.com/) — Founder & CEO, PetFinder.my
+- [Martyna Plomecka](https://www.kaggle.com/martynaplomecka) — Research Scientist, Google DeepMind
+- [Kelvin Cheah](https://spca.org.my/) — General Manager, SPCA Selangor
+- [TP Lim](https://rootsandshootsaward.my/) — Founder & President, Jane Goodall's Roots & Shoots Malaysia
+- [Benjamin Minixhofer](https://bmin.ai/) — PetFinder.my AI Task Force

@@ -1,0 +1,190 @@
+{
+  "model_type": "logistic_ridge",
+  "features": [
+    "appeal",
+    "stay_risk",
+    "affinity",
+    "match_active",
+    "streak_log",
+    "prior_gifts",
+    "prior_amount",
+    "is_mobile",
+    "is_weekend",
+    "seg_1",
+    "seg_2",
+    "seg_3",
+    "chan_1",
+    "chan_2",
+    "chan_3",
+    "log_ask_ratio",
+    "log_ask_sq",
+    "lr_x_seg_1",
+    "lr_x_seg_2",
+    "lr_x_seg_3",
+    "lr_x_aff",
+    "lr_x_appeal",
+    "lr_x_match",
+    "lr_x_streak"
+  ],
+  "segments": [
+    "new",
+    "returning",
+    "pet_parent",
+    "gift_buyer"
+  ],
+  "channels": [
+    "direct",
+    "shared",
+    "pack",
+    "email"
+  ],
+  "ask_grid": [
+    10.0,
+    20.0,
+    30.0,
+    50.0
+  ],
+  "smear": 1.0168212856046734,
+  "intercept_sim_only": -3.6864333904753446,
+  "segment_effect": [
+    0.0,
+    0.7,
+    0.25,
+    0.15
+  ],
+  "channel_effect": [
+    0.0,
+    0.35,
+    0.5,
+    0.2
+  ],
+  "elasticity": [
+    1.0,
+    0.65,
+    0.9,
+    0.45
+  ],
+  "gift_sigma": 0.18,
+  "policy_summary": {
+    "policies": [
+      {
+        "policy": "fixed_rm10",
+        "type": "fixed",
+        "mean_predicted_q": 0.986594261188068,
+        "dr_revenue": 1.0156900666851774,
+        "direct_q_on_policy": 0.986594261188068,
+        "true_sim_revenue": 0.9851611168275769
+      },
+      {
+        "policy": "fixed_rm20",
+        "type": "fixed",
+        "mean_predicted_q": 1.4654856764424415,
+        "dr_revenue": 1.5084268771541258,
+        "direct_q_on_policy": 1.4654856764424415,
+        "true_sim_revenue": 1.4604614564324008
+      },
+      {
+        "policy": "fixed_rm30",
+        "type": "fixed",
+        "mean_predicted_q": 1.6825455772961966,
+        "dr_revenue": 1.6022420872271677,
+        "direct_q_on_policy": 1.6825455772961966,
+        "true_sim_revenue": 1.6880331900339705
+      },
+      {
+        "policy": "fixed_rm50",
+        "type": "fixed",
+        "mean_predicted_q": 1.8084429782176987,
+        "dr_revenue": 1.7195384778445608,
+        "direct_q_on_policy": 1.8084429782176987,
+        "true_sim_revenue": 1.845613784103038
+      },
+      {
+        "policy": "givewise_contextual",
+        "type": "contextual",
+        "mean_predicted_q": 1.83848437710695,
+        "dr_revenue": 1.77024625144487,
+        "direct_q_on_policy": 1.83848437710695,
+        "true_sim_revenue": 1.8697263249476361
+      }
+    ],
+    "best_fixed_by_dr": "fixed_rm50",
+    "givewise_dr_revenue_per_session": 1.77024625144487,
+    "givewise_dr_lift_vs_best_fixed": 0.029489176458482813,
+    "givewise_dr_lift_ci95_vs_best_fixed": [
+      -0.08340503578374422,
+      0.18086524039217283
+    ],
+    "givewise_dr_lift_vs_rm30": 0.10485566791498369,
+    "givewise_dr_lift_ci95_vs_rm30": [
+      -0.02545186212434851,
+      0.3642038317373582
+    ],
+    "givewise_direct_q_per_session": 1.83848437710695,
+    "givewise_dr_per_1000_sessions": 1770.24625144487,
+    "best_fixed_dr_per_1000_sessions": 1719.538477844561,
+    "chosen_ask_distribution": {
+      "10": 0.0,
+      "20": 0.046625,
+      "30": 0.472525,
+      "50": 0.48085
+    },
+    "true_sim_policy_revenue_per_session": 1.8697263249476361,
+    "true_sim_oracle_revenue_per_session": 1.8714780779686035,
+    "oracle_gap_pct": 0.09360264710494808,
+    "bootstrap_resamples": 1000,
+    "note": "DR assumes correct logging propensities (uniform 1/4 by design in synthetic logs). This is a decision benchmark, not field evidence."
+  },
+  "calibration_metrics": {
+    "brier": 0.05605029225016774,
+    "logloss": 0.21825490334071032,
+    "mean_predicted": 0.0617499743717087,
+    "observed": 0.06135,
+    "n_train": 160000,
+    "n_val": 40000
+  },
+  "lgb_baseline_metrics": {
+    "brier": 0.056459031084390675,
+    "logloss": 0.2207076645759612,
+    "mean_predicted": 0.06157924891447008,
+    "observed": 0.06135
+  },
+  "gift_metrics": {
+    "n_train_converted": 9945,
+    "n_val_converted": 2454,
+    "mae": 3.439896121659651,
+    "rmse": 5.097376844089324,
+    "smear": 1.0168212856046734,
+    "mean_actual": 23.790138549307255,
+    "mean_predicted": 23.651300350268762
+  },
+  "simulator_meta": {
+    "intercept": -3.6864333904753446,
+    "target_base_conversion_rm25": 0.06,
+    "observed_conversion": 0.061995,
+    "observed_mean_gift_when_converting": 24.07766755383499,
+    "observed_revenue_per_session": 1.492695,
+    "n": 200000,
+    "seed": 2027,
+    "ask_grid": [
+      10.0,
+      20.0,
+      30.0,
+      50.0
+    ],
+    "segments": [
+      "new",
+      "returning",
+      "pet_parent",
+      "gift_buyer"
+    ],
+    "channels": [
+      "direct",
+      "shared",
+      "pack",
+      "email"
+    ],
+    "note": "Synthetic randomised pilot logs; not real donor behaviour."
+  },
+  "elapsed_sec": 29.6
+}

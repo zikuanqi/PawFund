@@ -1,0 +1,7 @@
+- **December 15, 2026** - Start Date.
+- **February 28, 2027** - Final Submission Deadline. All Writeups, attached Notebooks, and live demo links must be submitted and stay online through judging.
+- **April 30, 2027** - Anticipated Winners Announcement*
+
+All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary.
+
+*Judging period subject to change based on the number of submissions received

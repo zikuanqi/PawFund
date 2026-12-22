@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Smart Pool · deploy a budget with RescueTriage · PawFund{% endblock %}
+{% block content %}
+<section class="subpage-hero pool-hero">
+  <div class="container pool-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> Smart Pool · budget deployment</div>
+      <h1>A little money.<br><em>Spent where it matters most.</em></h1>
+      <p class="subpage-lede">Sponsors pledge a match pool. Instead of splitting it evenly, Smart Pool uses each campaign’s need, urgency and model signals to find the mix with the most weighted care per ringgit — with a fair floor for every cause.</p>
+      <a class="btn btn-coral" href="#pool-lab">Try the pool slider <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="pool-hero-card">
+      <span class="soft-label">Current demo match pool</span>
+      <strong>RM{{ sponsor.remaining_rm if sponsor else 0 }}<small> left</small></strong>
+      <p>{{ sponsor.name if sponsor else 'New sponsor coming soon' }} · simulated sponsor, never a real brand promise.</p>
+      <div class="pool-hero-foot"><span>Every campaign gets a floor</span><span>·</span><span>Every allocation is explainable</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pool" id="pool-lab">
+  <div class="container">
+    <div class="pool-lab-head">
+      <div><span class="soft-label">Interactive allocation</span><h2>Move the slider. Watch the need meet the ringgit.</h2></div>
+      <div class="budget-control">
+        <label for="budget-range">Pool to deploy</label>
+        <div class="budget-value">RM <strong id="budget-value">{{ budget }}</strong></div>
+        <input id="budget-range" type="range" min="200" max="2000" step="50" value="{{ budget }}" data-allocator-range>
+        <div class="range-ends"><span>RM200</span><span>RM2,000</span></div>
+      </div>
+    </div>
+
+    <div class="pool-summary-strip">
+      <div><span class="soft-label">Weighted care utility</span><strong id="util-smart">{{ '%.2f'|format(result.utility_smart) }}</strong><small>Smart Pool</small></div>
+      <div><span class="soft-label">Same split for everyone</span><strong id="util-equal">{{ '%.2f'|format(result.utility_equal) }}</strong><small>equal split</small></div>
+      <div class="lift-box"><span class="soft-label">Smart Pool edge</span><strong id="util-lift">+{{ '%.1f'|format(result.utility_lift_pct) }}%</strong><small>same ringgit, more weighted care</small></div>
+      <p>Care utility = priority × log(1 + RM / 25). It rises with need and urgency, with diminishing returns so one cause doesn’t swallow the whole pool.</p>
+    </div>
+
+    <div class="pool-grid">
+      {% for c in campaigns %}
+      {% set row = result.rows[loop.index0] %}
+      <article class="pool-card" data-campaign-id="{{ c.id }}">
+        <div class="pool-card-top">
+          <div class="pool-icon" aria-hidden="true">{{ c.icon }}</div>
+          <div class="pool-title"><span class="soft-label">Campaign {{ '%02d'|format(loop.index) }}</span><h3>{{ c.name }}</h3></div>
+          <span class="priority-pill">Priority {{ '%.2f'|format(c.priority) }}</span>
+        </div>
+        <p class="pool-blurb">{{ c.blurb }}</p>
+        <div class="pool-bars">
+          <div class="pool-bar-row"><span class="bar-label">Smart Pool</span><div class="pool-track smart-track"><span data-smart-bar style="width: {{ (row.allocated_rm / c.need_rm * 100)|round|int if c.need_rm else 0 }}%"></span></div><strong class="bar-amount" data-smart-amount>RM{{ row.allocated_rm|int }}</strong></div>
+          <div class="pool-bar-row"><span class="bar-label">Equal split</span><div class="pool-track equal-track"><span data-equal-bar style="width: {{ (row.equal_rm / c.need_rm * 100)|round|int if c.need_rm else 0 }}%"></span></div><strong class="bar-amount muted" data-equal-amount>RM{{ row.equal_rm|int }}</strong></div>
+        </div>
+        <div class="pool-meta"><span>Needs <strong>RM{{ c.need_rm|int }}</strong></span><span>Funded <strong data-funded>{{ (row.funded_fraction * 100)|round|int }}%</strong> of need</span><span>{{ c.timeframe }}</span></div>
+        <div class="pool-why"><span class="why-label">Why it ranks here</span><p>{{ c.why }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="pool-notes">
+      <div class="pool-note"><span class="note-icon">01</span><h4>Fair floor first</h4><p>Every active campaign gets RM40 before any optimisation — dignity and continuity matter more than a perfect ratio.</p></div>
+      <div class="pool-note"><span class="note-icon">02</span><h4>Then follow the margin</h4><p>Each extra RM5 goes to the campaign where it adds the most weighted care until the pool or the need runs out.</p></div>
+      <div class="pool-note"><span class="note-icon">03</span><h4>Show your working</h4><p>The formula is pure Python and fits on one screen. No black-box allocation, no paid solver, no hidden sponsor bias.</p></div>
+    </div>
+    <p class="pool-disclaimer"><strong>What this is:</strong> a transparent decision-support demo using historical demo profiles and a simulated pool. Priorities are illustrative blends of RescueTriage risk, PawAppeal and campaign urgency — not a promise of outcomes. <a href="{{ url_for('about') }}#costs">Back to the cost math →</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,144 @@
+{
+  "metrics": [
+    {
+      "model": "lgb_tabular",
+      "qwk_round": 0.29301503168445797,
+      "qwk_nested_threshold": 0.3837692203496311,
+      "qwk_oof_tuned_threshold": 0.3911339632446019,
+      "accuracy": 0.34622823984526113,
+      "macro_f1": 0.30116862004385136
+    },
+    {
+      "model": "lgb_tab_text",
+      "qwk_round": 0.2811189601865617,
+      "qwk_nested_threshold": 0.37185943095911356,
+      "qwk_oof_tuned_threshold": 0.37724716953981985,
+      "accuracy": 0.3333555659307677,
+      "macro_f1": 0.2846701879585979
+    },
+    {
+      "model": "lgb_full",
+      "qwk_round": 0.3115422111371835,
+      "qwk_nested_threshold": 0.40247871272051816,
+      "qwk_oof_tuned_threshold": 0.406809448432388,
+      "accuracy": 0.36043486960581606,
+      "macro_f1": 0.3043830782669561
+    },
+    {
+      "model": "ridge_text",
+      "qwk_round": 0.1078030465249139,
+      "qwk_nested_threshold": 0.1706915396846569,
+      "qwk_oof_tuned_threshold": 0.1811652643279974,
+      "accuracy": 0.28766757820316147,
+      "macro_f1": 0.23246023549823008
+    },
+    {
+      "model": "multiclass_expected",
+      "qwk_round": 0.3363810920497048,
+      "qwk_nested_threshold": 0.4082533170899356,
+      "qwk_oof_tuned_threshold": 0.4125623281627655,
+      "accuracy": 0.37737610885079703,
+      "macro_f1": 0.3171746116668747
+    },
+    {
+      "model": "blend_crossfit",
+      "qwk_round": 0.3189763542594276,
+      "qwk_nested_threshold": 0.4149509984293839,
+      "qwk_oof_tuned_threshold": 0.419094740987656,
+      "accuracy": 0.378,
+      "macro_f1": 0.3137524813279974
+    }
+  ],
+  "thresholds": [
+    1.4944,
+    2.0219,
+    2.4979,
+    2.9271
+  ],
+  "diag": {
+    "dog": {
+      "n": 8132,
+      "qwk": 0.42631872624641265,
+      "mean_y": 2.615100836202656,
+      "mean_pred": 2.6870388588293164
+    },
+    "cat": {
+      "n": 6861,
+      "qwk": 0.39421477384492254,
+      "mean_y": 2.3995044454161203,
+      "mean_pred": 2.365981635330127
+    },
+    "baby": {
+      "n": 5986,
+      "qwk": 0.3257898105132305,
+      "mean_y": 2.2360507851653857,
+      "mean_pred": 2.023220848646843
+    },
+    "young": {
+      "n": 5258,
+      "qwk": 0.36167975874706115,
+      "mean_y": 2.6350323316850512,
+      "mean_pred": 2.785659946747813
+    },
+    "adult": {
+      "n": 2374,
+      "qwk": 0.4123489226345638,
+      "mean_y": 2.8424599831508,
+      "mean_pred": 3.14195450716091
+    },
+    "senior": {
+      "n": 1375,
+      "qwk": 0.45150941124088306,
+      "mean_y": 2.720727272727273,
+      "mean_pred": 2.8123636363636364
+    }
+  },
+  "confusion": [
+    [
+      18,
+      123,
+      147,
+      64,
+      58
+    ],
+    [
+      67,
+      949,
+      1267,
+      548,
+      259
+    ],
+    [
+      46,
+      850,
+      1632,
+      902,
+      607
+    ],
+    [
+      16,
+      513,
+      1210,
+      867,
+      653
+    ],
+    [
+      5,
+      175,
+      742,
+      1073,
+      2202
+    ]
+  ],
+  "blend_weights_full": {
+    "lgb_tabular": 0.05163647842562038,
+    "lgb_tab_text": 0.107849275967134,
+    "lgb_full": 0.40033621921353746,
+    "ridge_text": -0.0011142477906526949,
+    "multiclass_expected": 0.44124827287243595
+  },
+  "qwk_nested_threshold": 0.4149509984293839,
+  "qwk_round": 0.3189763542594276,
+  "cut_agreement_with_saved_class": 0.9907290068698726,
+  "note": "Metrics from OOF tables produced by scripts/train_adoption.py (rescuer-grouped 5-fold CV)."
+}

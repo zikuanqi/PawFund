@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="description" content="PawFund turns a cute pet moment into a meal for a rescue animal — powered by transparent, low-cost machine learning.">
+  <title>{% block title %}PawFund — a tiny act, a real meal{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ active|default('home') }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container ribbon-inner">
+      <span><span class="ribbon-dot"></span> Hackathon demo: payments are simulated &amp; profiles are historical starter data, not live listings.</span>
+      <a href="{{ url_for('about') }}">What’s real? <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="PawFund home">
+        {% include '_logo.html' %}
+        <span class="brand-word">pawfund<span class="brand-dot">.</span></span>
+        <span class="brand-sub">for PetFinder.my</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="{{ 'is-active' if active == 'home' else '' }}" href="{{ url_for('index') }}">Home</a>
+        <a class="{{ 'is-active' if active == 'studio' else '' }}" href="{{ url_for('index') }}#studio">Pawtrait Studio</a>
+        <a class="{{ 'is-active' if active == 'radar' else '' }}" href="{{ url_for('radar') }}">Rescue Radar</a>
+        <a class="{{ 'is-active' if active == 'packs' else '' }}" href="{{ url_for('packs') }}">Packs</a>
+        <a class="{{ 'is-active' if active == 'allocator' else '' }}" href="{{ url_for('allocator') }}">Smart Pool</a>
+        <a class="{{ 'is-active' if active == 'about' else '' }}" href="{{ url_for('about') }}">How it works</a>
+      </nav>
+      <a class="btn btn-small btn-ink nav-cta" href="{{ url_for('index') }}#studio">Make a Pawtrait <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="container nav-mobile" aria-label="Mobile primary">
+      <a class="{{ 'is-active' if active == 'home' else '' }}" href="{{ url_for('index') }}">Home</a>
+      <a class="{{ 'is-active' if active == 'studio' else '' }}" href="{{ url_for('index') }}#studio">Studio</a>
+      <a class="{{ 'is-active' if active == 'radar' else '' }}" href="{{ url_for('radar') }}">Radar</a>
+      <a class="{{ 'is-active' if active == 'packs' else '' }}" href="{{ url_for('packs') }}">Packs</a>
+      <a class="{{ 'is-active' if active == 'allocator' else '' }}" href="{{ url_for('allocator') }}">Pool</a>
+      <a class="{{ 'is-active' if active == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap container" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}"><span>{{ message }}</span><button type="button" class="flash-close" aria-label="Dismiss">×</button></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="PawFund home">
+          {% include '_logo.html' %}
+          <span class="brand-word">pawfund<span class="brand-dot">.</span></span>
+        </a>
+        <p>Small paws. Real meals. A low-cost fundraising studio for PetFinder.my, shelters and rescuers.</p>
+        <div class="footer-badges"><span>RM0 LLM APIs</span><span>CPU-only</span><span>Built for good</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="{{ url_for('index') }}#studio">Pawtrait Studio</a>
+        <a href="{{ url_for('radar') }}">Rescue Radar</a>
+        <a href="{{ url_for('packs') }}">Packs &amp; challenges</a>
+        <a href="{{ url_for('allocator') }}">Smart Pool</a>
+      </div>
+      <div class="footer-col">
+        <h4>Trust &amp; method</h4>
+        <a href="{{ url_for('about') }}#models">Models &amp; validation</a>
+        <a href="{{ url_for('about') }}#costs">Costs &amp; unit economics</a>
+        <a href="{{ url_for('about') }}#safety">Safety &amp; privacy</a>
+        <a href="{{ url_for('about') }}#data">Data credits</a>
+      </div>
+      <div class="footer-col footer-note">
+        <h4>Hackathon build</h4>
+        <p>Made for <strong>PetFinder.my — AI Fur Good</strong> on Kaggle. Payments and sponsor pools are simulated. Pet photos come from historical PetFinder.my starter datasets and are used only for this demo. Not live listings.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} PawFund · MIT code · CC BY 4.0 docs</span>
+      <span>No cookies for ads. No scrape of PetFinder.my. No real charges.</span>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

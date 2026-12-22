@@ -1,0 +1,20 @@
+{
+  "rows": 14993,
+  "target_shares": {
+    "0": 0.027346094844260656,
+    "1": 0.20609617821650103,
+    "2": 0.2692589875275128,
+    "3": 0.21736810511572066,
+    "4": 0.2799306342960048
+  },
+  "columns_before_public_sanitisation": 64,
+  "missing_top": {
+    "Name": 1265,
+    "sent_score": 551,
+    "sent_neg_frac": 551,
+    "sent_magnitude": 551,
+    "sent_n_sentences": 551
+  },
+  "profiles_without_first_photo": 341,
+  "note": "Aggregate summary only; no raw rows, names, descriptions, rescuer IDs or PetIDs are included in this public cache."
+}

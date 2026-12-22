@@ -1,0 +1,14 @@
+You can choose the datasets used to train, validate, and run your fundraising system. As optional starter data, you are welcome to use the datasets from PetFinder.my's two earlier Kaggle competitions:
+
+1. [PetFinder.my Adoption Prediction](https://www.kaggle.com/competitions/petfinder-adoption-prediction/data) (14,993 labeled pet profiles) - Tabular pet attributes (species, breed, age, health, vaccination, deworming, and sterilization status, adoption fee), text descriptions with sentiment metadata, photos with image metadata, and each profile's historical adoption speed.
+2. [PetFinder.my Pawpularity Contest](https://www.kaggle.com/competitions/petfinder-pawpularity-score/data) (9,912 photo records) - Pet photos paired with 12 binary photo-composition flags (such as focus, eyes, face, near, action, accessory, group, and blur) and a normalized Pawpularity score derived from each profile's page-view statistics.
+
+### External & Synthetic Data
+
+You may combine these datasets with free, publicly available external datasets (such as veterinary datasets, nonprofit donor benchmarks, or ad-click and bot-traffic logs) or documented synthetic transaction logs for testing checkout and sponsor flows. Live payment processing is not required; use sandbox or simulated payments so judges can test checkout without real charges.
+
+You may also create synthetic member profiles (pet owners, rescuers, shelters) to demonstrate your system.
+
+### No Scraping PetFinder.my
+
+Do not scrape, crawl, or send automated requests to the live PetFinder.my website, app, or production endpoints, and do not copy live listing data into your system. Any submission that does so will be disqualified. If you build an add-on for PetFinder.my, demonstrate it on your own test page using the starter datasets or synthetic data.

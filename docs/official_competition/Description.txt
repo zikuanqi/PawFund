@@ -1,0 +1,16 @@
+People love animals, and plenty of them are happy to pitch in for a good cause. But a lonely "Donate Now" button rarely sparks that impulse. PetFinder.my, shelters, and individual rescuers already have their hands full caring for dogs and cats, with little time for physical supply drives or pricey AI tools that cost more to run than they raise.
+
+[PetFinder.my](https://www.petfinder.my/) is Malaysia’s leading animal welfare platform, with over 230,000 animals listed and 89,000 happy adoptions so far. In Petfinder.my's earlier [Adoption Prediction](https://www.kaggle.com/competitions/petfinder-adoption-prediction) and [Pawpularity](https://www.kaggle.com/competitions/petfinder-pawpularity-score) competitions, the Kaggle community helped shelters polish pet profiles so rescue animals could get noticed and adopted faster. Now PetFinder.my is back to tackle the other side of rescue: building fun, sustainable ways to fund animal care online.
+
+![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F1837923%2F66595e1c16589437f3d2c1f3f216ff3e%2FPetFinder%20-%20AI%20Fur%20Good%20-%20Banner%20-%20Circuit%20Chip%20-%20v2.png?generation=1796732842379110&alt=media)
+
+In this hackathon, you’ll build a working digital fundraising system powered by data science or machine learning. You have wide room to get creative with the product, as long as your models do real work under the hood and running costs stay low enough for PetFinder.my, shelters, and individual rescuers to keep it running.
+
+Your system can be:
+
+- A standalone website and/or mobile app, or
+- An add-on component, plugin, or service that integrates into PetFinder.my's website and/or mobile app.
+
+You may use the provided PetFinder.my starter datasets, external or synthetic data, or any mix of these, as long as your submission clearly shows how the data is used and how results are produced.
+
+Winning entries will be made available to PetFinder.my and to shelters and rescuers worldwide, who can put them to work raising funds for the animals in their care. If successful, your tools will transform everyday pet-lover moments into steady funding for food, rescue, and vet care. That means more dogs and cats making it to their "furever" homes, and more happy families!

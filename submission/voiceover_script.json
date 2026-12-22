@@ -1,0 +1,41 @@
+{
+  "voice": "Microsoft Zira Desktop",
+  "rate": 1,
+  "scenes": [
+    {
+      "id": "01_home",
+      "title": "A tiny act, a real meal",
+      "text": "Fundraising for rescue animals shouldn't feel like a lonely donate button. Meet PawFund: a tiny AI-powered studio that turns a cute pet moment into real care for PetFinder.my, shelters and rescuers. In the next two minutes, I'll show you the whole working loop."
+    },
+    {
+      "id": "02_studio",
+      "title": "Pawtrait Studio",
+      "text": "Here's how it starts. Pick a rescue profile, or upload your own pet. PawAppeal, a small computer vision model, scores the photo from zero to one hundred and gives a practical tip. PawFund then draws a collectible Pawtrait right in the browser, with a playful pawsonality and four color palettes. No large language model. No image generation API. Just a little classical machine learning."
+    },
+    {
+      "id": "03_give",
+      "title": "GiveWise and the simulated receipt",
+      "text": "Now the cute moment becomes a reason to give. GiveWise looks at the visit context and suggests one of four fair amounts. You can always choose any of them. I'll pick thirty ringgit and send a simulated gift. A mock sponsor matches what it can. The receipt shows exactly where the money would go, and the ledger records it. In this hackathon build, payments are simulated. No card details, no real charge."
+    },
+    {
+      "id": "04_packs",
+      "title": "Packs and weekly Paws",
+      "text": "Doing good is stickier with other people. In Packs, a Pawtrait earns ten Paws, sharing earns five, and a gift adds two Paws per ringgit. Join a pack with a code, and your points count toward this week's board. A sponsor can turn the winning pack's activity into matched ringgit. There are daily caps so you can't farm points. And Paws are just for fun, never cash."
+    },
+    {
+      "id": "05_radar",
+      "title": "Rescue Radar",
+      "text": "Who should rescuers boost first? Rescue Radar ranks demo profiles by RescueTriage's estimated chance of a long wait. It's trained on almost fifteen thousand historical profiles, with rescuer-grouped folds so no rescuer leaks between training and validation. The model is a triage signal, never a label on an animal."
+    },
+    {
+      "id": "06_pool",
+      "title": "Smart Pool",
+      "text": "When several campaigns need help, how should a limited sponsor pool be split? Smart Pool uses risk and photo-appeal signals to weight need, then allocates ringgit in small steps. Every campaign gets a fair floor, and extra ringgit goes where it adds the most weighted care. Move the slider to see the allocation change. It's transparent, deterministic, and free to run."
+    },
+    {
+      "id": "07_wrap",
+      "title": "Lean, honest, ready to try",
+      "text": "Everything is small by design: classical models on CPU, Pawtrait exports in your browser, and SQLite for state. No per-call AI bills. The base case is about twenty-five ringgit a month against modeled donations of roughly fourteen hundred ringgit per thousand active users. That's under two percent. Honest validation, clear limits, and a deliberately simulated checkout. PawFund: turn a cute moment into a second chance."
+    }
+  ]
+}
