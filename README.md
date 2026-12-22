@@ -100,7 +100,7 @@ The models do real work at **near-zero inference cost**: no LLM, no image-genera
 
 ![Models and validation page](submission/screenshots/07-about-models.png)
 
-More assets — 1600×900 cover, full-page captures, the standalone Pawtrait card, the **2:42** narrated walkthrough and scene subtitles — are in [`submission/`](submission/).
+More assets — 1600×900 cover, full-page captures, the standalone Pawtrait card, the **2:42** instrumental walkthrough (original background music, no voice-over) and scene captions — are in [`submission/`](submission/).
 
 ---
 
@@ -284,7 +284,7 @@ Individual steps (all in [`scripts/`](scripts/)):
 | 9 | `build_demo_data.py` | 12 selected demo pets, campaigns, site digest |
 | 10 | `make_figures.py`, `make_reports.py` | figures, `VALIDATION.md`, model cards, cost/safety |
 | 11 | `package_processed.py`, `build_notebook.py` | sanitised Kaggle cache + public notebook source |
-| 12 | `make_screenshots.py`, `make_cover.py`, `make_voice.py`, `make_video.py` | gallery, cover, narration, subtitles, 2:42 video |
+| 12 | `make_screenshots.py`, `make_cover.py`, `make_music.py`, `make_video.py` | gallery, cover, original instrumental music, scene captions, 2:42 video |
 | 13 | `check_submission.py` | preflight checks |
 
 Environment/version snapshot: [`reports/environment.txt`](reports/environment.txt). Reproducibility seeds: CV/PCA 42, synthetic pilot 2027, demo seed donations 11.
@@ -314,7 +314,7 @@ petfinder-ai-fur-good/
 │     ├─ fonts/                 Fraunces + DM Sans (SIL OFL) local woff2
 │     └─ demo/pets/             12 attributed demo images + CREDITS.md
 ├─ src/pawfund/                 reusable ML code: features, CNN, appeal, giving, allocator, personality
-├─ scripts/                     training, evaluation, packaging, screenshots, voice, video, preflight
+├─ scripts/                     training, evaluation, packaging, screenshots, original music, video, preflight
 ├─ models/                      trained models, specs, offline MobileNetV3 state
 ├─ notebooks/                   petfinder_ai_fur_good.ipynb (executed 20-cell validation notebook)
 ├─ reports/                     validation, model cards, cost/safety, figures, metrics, publish receipt
@@ -365,7 +365,7 @@ Everything Kaggle needs is under [`submission/`](submission/) and [`notebooks/`]
 | Companion dataset (✅ public, sanitised) | [Kaggle dataset](https://www.kaggle.com/datasets/zikuanqi/pawfund-processed) · local [`submission/pawfund-processed.zip`](submission/pawfund-processed.zip) |
 | Cover (1600×900) | [`submission/cover.png`](submission/cover.png) |
 | 7 required screenshots + extras | [`submission/screenshots/`](submission/screenshots/) |
-| Walkthrough video (2:42, ≤3 min) | [`submission/demo_video.mp4`](submission/demo_video.mp4) + [`demo_video.srt`](submission/demo_video.srt) |
+| Walkthrough video (2:42, ≤3 min; instrumental music, no voice-over) | [`submission/demo_video.mp4`](submission/demo_video.mp4) + [`demo_video.srt`](submission/demo_video.srt) + [`video_captions.json`](submission/video_captions.json) |
 | YouTube title/description/chapters/tags | [`submission/youtube_metadata.md`](submission/youtube_metadata.md) |
 | Step-by-step submission checklist | [`submission/SUBMISSION_CHECKLIST.md`](submission/SUBMISSION_CHECKLIST.md) |
 | Automated preflight | `python scripts/check_submission.py` |

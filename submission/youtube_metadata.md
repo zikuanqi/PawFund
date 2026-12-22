@@ -1,6 +1,6 @@
 # YouTube upload metadata
 
-**Video file:** `demo_video.mp4` (2:42, 1440×900, H.264, AAC stereo, English voice-over)
+**Video file:** `demo_video.mp4` (2:42, 1440×900, H.264, AAC stereo, original instrumental background music — no voice-over)
 **Subtitle file:** `demo_video.srt`
 
 ## Title (under 100 characters)
@@ -41,7 +41,7 @@ Data credits
 PetFinder.my Adoption Prediction starter dataset (14,993 labelled historical profiles) and PetFinder.my Pawpularity starter dataset (9,912 photos). Demo subset names/descriptions are edited for brevity and contact removal; source PetIDs are recorded in the project. MobileNetV3-Large ImageNet weights via torchvision; Fraunces and DM Sans via Google Fonts (SIL OFL).
 
 Licences
-Code MIT · documentation CC BY 4.0 · starter datasets remain with their original owners. The narration is synthetic text-to-speech (Windows SAPI, Microsoft Zira).
+Code MIT · documentation CC BY 4.0 · starter datasets remain with their original owners. The background music is an original instrumental track synthesised locally with NumPy; no voice-over and no third-party samples.
 
 ## Tags (comma separated)
 
@@ -53,7 +53,7 @@ Science & Technology · English (US) · not made for kids
 
 ## Visibility / upload settings
 
-Upload as Public or Unlisted (not Private) so judges can watch without requesting access. Keep the video online through judging (winners expected 30 April 2027). Add `demo_video.srt` under Subtitles (English). The captions are scene-level and match the narration script.
+Upload as Public or Unlisted (not Private) so judges can watch without requesting access. Keep the video online through judging (winners expected 30 April 2027). Add `demo_video.srt` under Subtitles (English). The captions are scene-level (7 cues, one per scene) and carry the key points alongside the music.
 
 ## Thumbnail
 
@@ -61,4 +61,4 @@ Use `cover.png` from the submission pack.
 
 ## Credits / disclosure
 
-The voice-over was generated locally with Windows SAPI (Microsoft Zira). No music or third-party footage was used. All visuals are screen recordings of the PawFund demo built for this hackathon.
+The music-only video uses an **original instrumental background track** synthesised locally by `scripts/make_music.py` (94 BPM, C major, no samples, no voice-over). All visuals are screen recordings of the PawFund demo built for this hackathon; no third-party footage was used.

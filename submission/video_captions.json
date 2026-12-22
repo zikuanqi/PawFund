@@ -1,0 +1,47 @@
+{
+  "audio": "Original instrumental background music, generated locally by scripts/make_music.py. No voice-over and no third-party samples.",
+  "scenes": [
+    {
+      "id": "01_home",
+      "title": "A tiny act, a real meal",
+      "duration": 16.651,
+      "caption": "Turn a cute moment into a second chance for a rescue animal."
+    },
+    {
+      "id": "02_studio",
+      "title": "Pawtrait Studio",
+      "duration": 25.71,
+      "caption": "Pick a rescue pet or upload your own. PawAppeal scores the photo; a collectible Pawtrait is drawn in your browser."
+    },
+    {
+      "id": "03_give",
+      "title": "GiveWise and the simulated receipt",
+      "duration": 25.84,
+      "caption": "GiveWise suggests one of four fair asks. Choose any, send a simulated gift, and see the matched impact and traceable receipt."
+    },
+    {
+      "id": "04_packs",
+      "title": "Packs and weekly Paws",
+      "duration": 23.401,
+      "caption": "Share a Pawtrait, join a Pack, grow a streak and climb the weekly Paws board. Paws are points, never cash."
+    },
+    {
+      "id": "05_radar",
+      "title": "Rescue Radar",
+      "duration": 19.941,
+      "caption": "RescueTriage ranks demo profiles by estimated wait-risk, using a validated, rescuer-grouped model."
+    },
+    {
+      "id": "06_pool",
+      "title": "Smart Pool",
+      "duration": 23.086,
+      "caption": "A fair RM40 floor, then marginal-care allocation: see exactly how a limited sponsor pool is deployed."
+    },
+    {
+      "id": "07_wrap",
+      "title": "Lean, honest, ready to try",
+      "duration": 27.269,
+      "caption": "Classical ML on CPU, browser-rendered cards and SQLite — no paid API calls. Validation, limits and costs are all in the open."
+    }
+  ]
+}

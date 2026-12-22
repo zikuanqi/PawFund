@@ -100,7 +100,7 @@ PawFund 把人们本来就喜欢的瞬间——一张可爱的宠物照片、一
 
 ![模型与验证页面](submission/screenshots/07-about-models.png)
 
-更多素材——1600×900 封面、整页长图、独立 Pawtrait 卡片、**2:42** 英文旁白演示视频与字幕——都在 [`submission/`](submission/)。
+更多素材——1600×900 封面、整页长图、独立 Pawtrait 卡片、**2:42** 原创配乐演示视频（无人声）与场景字幕——都在 [`submission/`](submission/)。
 
 ---
 
@@ -285,7 +285,7 @@ python app\app.py
 | 9 | `build_demo_data.py` | 12 只精选演示宠物、筹款项目、站点摘要 |
 | 10 | `make_figures.py`、`make_reports.py` | 图表、`VALIDATION.md`、模型卡、成本/安全文档 |
 | 11 | `package_processed.py`、`build_notebook.py` | 脱敏 Kaggle 缓存 + 公开 Notebook 源码 |
-| 12 | `make_screenshots.py`、`make_cover.py`、`make_voice.py`、`make_video.py` | 图库、封面、旁白、字幕、2:42 视频 |
+| 12 | `make_screenshots.py`、`make_cover.py`、`make_music.py`、`make_video.py` | 图库、封面、原创配乐、场景字幕、2:42 视频 |
 | 13 | `check_submission.py` | 提交预检 |
 
 环境/版本快照：[`reports/environment.txt`](reports/environment.txt)。随机种子：CV/PCA 42，合成试点 2027，演示播种捐款 11。
@@ -315,7 +315,7 @@ petfinder-ai-fur-good/
 │     ├─ fonts/                 Fraunces + DM Sans（SIL OFL）本地 woff2
 │     └─ demo/pets/             12 张署名演示图片 + CREDITS.md
 ├─ src/pawfund/                 可复用 ML 代码：特征、CNN、appeal、giving、分配器、性格文案
-├─ scripts/                     训练、评估、打包、截图、旁白、视频、预检
+├─ scripts/                     训练、评估、打包、截图、原创配乐、视频、预检
 ├─ models/                      已训练模型、规格、离线 MobileNetV3 状态
 ├─ notebooks/                   petfinder_ai_fur_good.ipynb（已执行的 20 单元格验证 Notebook）
 ├─ reports/                     验证、模型卡、成本/安全、图、指标、发布回执
@@ -366,7 +366,7 @@ Kaggle 所需的全部素材都在 [`submission/`](submission/) 与 [`notebooks/
 | 配套数据集（✅ 公开、已脱敏） | [Kaggle Dataset](https://www.kaggle.com/datasets/zikuanqi/pawfund-processed) · 本地 [`submission/pawfund-processed.zip`](submission/pawfund-processed.zip) |
 | 封面（1600×900） | [`submission/cover.png`](submission/cover.png) |
 | 7 张必需截图 + 额外图 | [`submission/screenshots/`](submission/screenshots/) |
-| 演示视频（2:42，≤3 分钟） | [`submission/demo_video.mp4`](submission/demo_video.mp4) + [`demo_video.srt`](submission/demo_video.srt) |
+| 演示视频（2:42，≤3 分钟；原创配乐、无人声） | [`submission/demo_video.mp4`](submission/demo_video.mp4) + [`demo_video.srt`](submission/demo_video.srt) + [`video_captions.json`](submission/video_captions.json) |
 | YouTube 标题/简介/章节/标签 | [`submission/youtube_metadata.md`](submission/youtube_metadata.md) |
 | 分步提交清单 | [`submission/SUBMISSION_CHECKLIST.md`](submission/SUBMISSION_CHECKLIST.md) |
 | 自动预检 | `python scripts/check_submission.py` |

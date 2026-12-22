@@ -1,4 +1,4 @@
-"""Record the narrated 2.5-minute product walkthrough with Playwright + ffmpeg."""
+"""Record the 2.5-minute music-only product walkthrough with Playwright + ffmpeg."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ import tempfile
 import shutil
 import subprocess
 import time
-import wave
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -276,15 +275,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:5050")
     ap.add_argument("--only", default="", help="debug: record only one scene id")
-    ap.add_argument("--assemble-only", action="store_true", help="re-use already recorded raw clips")
+    ap.add_argument("--assemble-only", action="store_true", help="reuse existing normalized clips and skip the app/recording")
     args = ap.parse_args()
     base = args.base_url.rstrip("/")
     work = SUBMISSION / "demo_video_work"
-    audio_dir = work / "audio"
     raw_dir = work / "raw"; raw_dir.mkdir(parents=True, exist_ok=True)
     clips_dir = work / "clips"; clips_dir.mkdir(parents=True, exist_ok=True)
-    timings = json.loads((audio_dir / "timings.json").read_text(encoding="utf-8"))["scenes"]
-    if requests.get(base + "/healthz", timeout=30).status_code != 200:
+    # The caption file is the single source of truth for scene order, target duration and subtitles.
+    captions = json.loads((SUBMISSION / "video_captions.json").read_text(encoding="utf-8"))
+    timings = captions["scenes"]
+    if not args.assemble_only and requests.get(base + "/healthz", timeout=30).status_code != 200:
         raise RuntimeError("App not healthy")
 
     if not args.assemble_only:
@@ -293,7 +293,7 @@ def main():
             for sc in timings:
                 if args.only and sc["id"] != args.only:
                     continue
-                target = float(sc["duration"]) + 0.7
+                target = float(sc["duration"])
                 sdir = raw_dir / sc["id"]
                 if sdir.exists():
                     shutil.rmtree(sdir)
@@ -310,23 +310,20 @@ def main():
                 print(sc["id"], "recorded", round(time.time() - t0, 1), "target", round(target, 1), webm.name, flush=True)
             browser.close()
 
-    # Assemble per-scene audio and video to exact target lengths.
-    audio_parts = []
+    # Assemble or reuse per-scene video parts at the target lengths from video_captions.json.
     video_parts = []
     for sc in timings:
         sid = sc["id"]
-        target = float(sc["duration"]) + 0.7
-        wav = Path(sc["wav"])
-        apart = clips_dir / f"{sid}_audio.wav"
-        sh([FFMPEG, "-y", "-i", str(wav), "-af", "aresample=44100,adelay=400:all=1,apad=pad_dur=0.3",
-            "-t", f"{target:.3f}", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(apart)])
-        audio_parts.append(apart)
+        target = float(sc["duration"])
+        vpart = clips_dir / f"{sid}.mp4"
+        if args.assemble_only and vpart.exists():
+            video_parts.append(vpart)
+            continue
         sdir = raw_dir / sid
         webms = list(sdir.glob("*.webm"))
         if not args.only:
             if len(webms) != 1:
                 raise RuntimeError(f"expected one webm in {sdir}, got {webms}")
-            vpart = clips_dir / f"{sid}.mp4"
             trim_start = leading_blank(webms[0])
             if sid == "01_home":
                 trim_start = max(trim_start, 2.85)
@@ -340,21 +337,15 @@ def main():
     if args.only:
         print("debug scene recorded without final assembly")
         return
-    # Concatenate audio WAVs losslessly.
-    out_audio = work / "narration.wav"
-    params = None
-    with wave.open(str(out_audio), "wb") as out:
-        for part in audio_parts:
-            with wave.open(str(part), "rb") as w:
-                if params is None:
-                    params = w.getparams()
-                    out.setparams(params)
-                out.writeframes(w.readframes(w.getnframes()))
+    music = work / "music" / "pawfund_bgm.wav"
+    if not music.exists():
+        raise FileNotFoundError(f"Missing {music}. Run `python scripts/make_music.py` first.")
     concat_txt = work / "video_concat.txt"
     concat_txt.write_text("\n".join("file '" + str(p.resolve()).replace("\\", "/").replace("'", "'\\''") + "'" for p in video_parts) + "\n", encoding="utf-8")
     final = SUBMISSION / "demo_video.mp4"
-    sh([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-i", str(out_audio),
-        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+    # No voice-over: mux the original instrumental track only, slightly below full level so it stays a background bed.
+    sh([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-i", str(music),
+        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", "volume=-1.5dB", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
         "-shortest", "-movflags", "+faststart", str(final)])
     probe = subprocess.run([FFMPEG, "-i", str(final)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     import re
@@ -363,13 +354,23 @@ def main():
     dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else -1
     print("FINAL", final, "duration", round(dur, 2), "s", "size", final.stat().st_size // 1024, "KB")
 
-    # Chapter list for YouTube metadata.
+    # Chapter list and scene-level SRT captions (the video has music only; captions carry the text).
     t = 0.0; chapters = []
+    cues = []
     for sc in timings:
         mm, ss = divmod(int(round(t)), 60)
         chapters.append(f"{mm:02d}:{ss:02d} {sc['title']}")
-        t += float(sc["duration"]) + 0.7
-        (work / "chapters.txt").write_text("\n".join(chapters) + "\n", encoding="utf-8")
+        end = t + float(sc["duration"])
+        def srt_time(sec: float) -> str:
+            ms = int(round(sec * 1000))
+            h, ms = divmod(ms, 3600000)
+            m, ms = divmod(ms, 60000)
+            s, ms = divmod(ms, 1000)
+            return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+        cues.append(f"{len(cues) + 1}\n{srt_time(t)} --> {srt_time(end)}\n{sc['caption']}\n")
+        t = end
+    (work / "chapters.txt").write_text("\n".join(chapters) + "\n", encoding="utf-8")
+    (SUBMISSION / "demo_video.srt").write_text("\n".join(cues), encoding="utf-8")
 
 
 if __name__ == "__main__":
